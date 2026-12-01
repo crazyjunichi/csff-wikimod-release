@@ -289,7 +289,7 @@
 
 <header class="topbar">
   <div class="brand">
-    WikiMod <span class="ver">v3.5.1</span>
+    WikiMod <span class="ver">v3.6</span>
   </div>
   <nav class="tabs">
     <button class="tab-btn" data-target="latest">
@@ -323,47 +323,65 @@
 <section class="panel" data-id="latest">
   <div class="layout">
     <aside class="sidebar" lang="zh"><ul>
-<li><a href="#latest-zh-h2-1">V3.5 (2026/08/21)</a></li>
+<li><a href="#latest-zh-h2-1">V3.6 (2026/12/01)</a></li>
 </ul>
 </aside>
     <aside class="sidebar" lang="en"><ul>
-<li><a href="#latest-en-h2-1">V3.5 (2026/08/21)</a></li>
+<li><a href="#latest-en-h2-1">V3.6 (2026/12/01)</a></li>
 </ul>
 </aside>
-    <article class="content" lang="zh"><h2 id="latest-zh-h2-1">V3.5 (2026/08/21)</h2>
+    <article class="content" lang="zh"><h2 id="latest-zh-h2-1">V3.6 (2026/12/01)</h2>
 <h2 id="latest-zh-h2-2">一、新功能</h2>
 <ul>
-<li><strong>自定义 Durability 进度条</strong> — 在万能修改器的卡牌面板中，可将任意属性以进度条形式显示在卡面上；支持自定义进度条高度、标签显隐、8 种属性颜色</li>
-<li><strong>新建 NPC</strong> — 可新建同类型 NPC，拥有多个同伴</li>
-<li><strong>不在场 NPC 弹出面板</strong> — 不在场的 NPC 从隐藏区域改为底部可见按钮 + 弹出面板，便于快速访问</li>
+<li><strong>交易价值索引</strong> — 实时 Wiki 与数据导出新增交易价值：按游戏公式显示卡牌价值区间与商人兴趣倍率，修复皮革、奶酪等卡缺失</li>
+<li><strong>蜂箱标记</strong> — 室外地图识别玩家建造的蜂巢，悬浮显示种群、食物储备与蜂蜜进度；独立开关「蜂巢」，默认关闭</li>
 </ul>
 <h2 id="latest-zh-h2-3">二、优化</h2>
 <ul>
-<li>窗口位置保存改为坐标百分比，保证各分辨率下位置一致</li>
-<li>修正部分植物翻译（柰草、沼泽香木、仙灵草）</li>
+<li>适配游戏 0.70 更新，修复属性、状态与界面在新版下的显示和读取问题</li>
+<li>属性与效果提示显示所在地点和作用环境（指定、标签、相邻环境），同一属性在不同地点的修正分开显示</li>
+<li>动作提示顶部新增「至少耗时」</li>
+<li>修复官方复用词条导致的错译，补充 0.70 新词条，统一「伴侣」为「同伴」</li>
+<li>卡片改名与条件别名在背包等位置正确显示</li>
 </ul>
-<h2 id="latest-zh-h2-4">三、Bug 修正</h2>
+<h2 id="latest-zh-h2-4">三、脚本系统</h2>
 <ul>
-<li>修复蓝图队列自动研究取到最低优先级项的问题</li>
-<li>修复脚本 <code>if</code> 条件中 <code>inventory</code> 属性始终返回 0 的 bug</li>
+<li>编辑器资源加载失败时明确报错，不再白屏</li>
+<li>按名称查找卡牌（<code>spawn</code>、<code>build</code> 等）支持卡片别名</li>
+</ul>
+<h2 id="latest-zh-h2-5">四、Bug 修正</h2>
+<ul>
+<li>修复搬家工具误列 NPC 卡牌</li>
+<li>修复杜松丛养分条显示异常</li>
+<li>修复实例化环境地图连线悬空</li>
+<li>修复权重蓝图快速建造产出与游戏不一致</li>
 </ul>
 </article>
-    <article class="content" lang="en"><h2 id="latest-en-h2-1">V3.5 (2026/08/21)</h2>
+    <article class="content" lang="en"><h2 id="latest-en-h2-1">V3.6 (2026/12/01)</h2>
 <h2 id="latest-en-h2-2">1. New Features</h2>
 <ul>
-<li><strong>Custom Durability Progress Bar</strong> — In the Anything Mod card panel, display any attribute as a progress bar on the card face; supports customizable bar height, label visibility, and 8 attribute colors</li>
-<li><strong>NPC Duplication</strong> — Create additional NPCs of the same type, allowing multiple companions</li>
-<li><strong>Absent NPC Popover Panel</strong> — Absent NPCs now appear as a visible bottom button + popover panel for quick access</li>
+<li><strong>Trading Value Index</strong> — Live Wiki and data export now include trading values: card value ranges and merchant interest multipliers based on the game's formula, with missing entries for leather, cheese and similar cards fixed</li>
+<li><strong>Bee Skep Markers</strong> — The outdoor map now marks player-built bee skeps and shows population, food reserve and honey progress on hover; controlled by a separate &quot;Bee Skep&quot; toggle, off by default</li>
 </ul>
 <h2 id="latest-en-h2-3">2. Improvements</h2>
 <ul>
-<li>Window position saving now uses percentage coordinates for consistency across all resolutions</li>
-<li>Fixed plant translations (Apple Weed, Bog Myrtle, Fairyweed)</li>
+<li>Adapted to game version 0.70, fixing stat, status and UI display and reading issues under the new version</li>
+<li>Stat and effect tooltips now show the current location and affected environment (specific, tagged or adjacent environments); modifiers for the same stat in different locations are listed separately</li>
+<li>Action tooltips now show &quot;Minimum Time&quot; at the top</li>
+<li>Fixed mistranslations caused by reused localization keys, added new entries for game 0.70, and unified the companion term</li>
+<li>Card renamed and conditional aliases now display correctly in inventories and elsewhere</li>
 </ul>
-<h2 id="latest-en-h2-4">3. Bug Fixes</h2>
+<h2 id="latest-en-h2-4">3. Script System</h2>
 <ul>
-<li>Fixed blueprint queue auto-research picking the lowest priority item instead of the highest</li>
-<li>Fixed <code>inventory</code> attribute always returning 0 in script <code>if</code> conditions</li>
+<li>The script editor now reports clearly when resources fail to load instead of showing a blank page</li>
+<li>Card lookup by name (e.g. <code>spawn</code>, <code>build</code>) now supports card aliases</li>
+</ul>
+<h2 id="latest-en-h2-5">4. Bug Fixes</h2>
+<ul>
+<li>Fixed the moving tool listing NPC cards</li>
+<li>Fixed juniper bush nutrient bar display</li>
+<li>Fixed dangling map links for instanced environments</li>
+<li>Fixed quick-build output mismatch for weighted blueprints</li>
 </ul>
 </article>
   </div>
@@ -546,6 +564,7 @@
 <li>覆盖卡牌、状态、NPC、蓝图等大部分核心页面</li>
 <li>描述里的关键词可点击跳转，浏览路径可回退</li>
 <li>属性影响因素：清晰列出哪些卡牌、哪些动作会影响某个属性</li>
+<li>交易价值：按游戏公式显示卡牌价值区间与商人兴趣倍率</li>
 </ul>
 <h3 id="features-zh-h2-2-h3-2">🔢 数值显示（数显）</h3>
 <p>悬停查看卡牌、状态、特质、操作按钮的精确数值。</p>
@@ -559,6 +578,7 @@
 <li>合并显示相同风味、相同来源的状态修改项</li>
 <li>显示调味品衰减时间</li>
 <li>显示同堆叠中的不同名卡牌</li>
+<li>属性与效果提示显示所在地点和作用环境</li>
 <li>可显示卡牌创建时间（在高级设置中开启）</li>
 </ul>
 <h3 id="features-zh-h2-2-h3-3">📈 信息面板</h3>
@@ -590,6 +610,7 @@
 <li>显示动物热力图：悬停在动物图标上可查看常去的地方，越频繁颜色越红</li>
 <li>点击地图可直接向目的地移动，支持遇到动物自动停止</li>
 <li>显示地图容量与当前属性</li>
+<li>显示玩家建造的蜂巢（种群、食物储备、蜂蜜进度），可在图标开关中单独开启</li>
 </ul>
 <p><strong>室内地图</strong>：</p>
 <ul>
@@ -661,6 +682,7 @@
 <li>脚本快捷面板，常用脚本一键运行</li>
 <li>内置语法检查与中英双语帮助文档</li>
 <li>卡牌名支持中文显示名、英文名、CardTag 自动匹配</li>
+<li>按名称查找卡牌时支持卡片别名</li>
 <li>支持条件判断、循环、变量、子脚本调用</li>
 <li>选择器条件过滤：<code>[in:位置]</code>、<code>[has:物品]</code>、<code>[属性&gt;值]</code>，可逗号组合</li>
 <li><code>liquid_merge</code> 命令集中同类液体</li>
@@ -774,6 +796,7 @@
 <li>Covers cards, statuses, NPCs, blueprints, and most other core pages</li>
 <li>Keywords inside descriptions are clickable; navigation history can be rewound</li>
 <li>Stat influence factors: clearly lists which cards / actions affect a given stat</li>
+<li>Trading values: card value ranges and merchant interest multipliers based on the game's formula</li>
 </ul>
 <h3 id="features-en-h2-2-h3-2">🔢 Detail Tooltip</h3>
 <p>Hover to see precise values for cards, statuses, perks, and action buttons.</p>
@@ -787,6 +810,7 @@
 <li>Merges identical flavours and identical status modifier sources</li>
 <li>Shows seasoning / coating decay times</li>
 <li>Shows differently-named cards within the same stack</li>
+<li>Stat and effect tooltips show the current location and affected environment</li>
 <li>Card creation time can be enabled in advanced settings</li>
 </ul>
 <h3 id="features-en-h2-2-h3-3">📈 Information Panel</h3>
@@ -818,6 +842,7 @@
 <li>Animal heatmap: hover an animal icon to see frequented areas; the higher the frequency, the redder the tile</li>
 <li>Click anywhere to walk to that destination, with optional auto-stop on animal encounters</li>
 <li>Displays map capacity and current map attributes</li>
+<li>Shows player-built bee skeps (population, food reserve, honey progress); can be toggled separately</li>
 </ul>
 <p><strong>Indoor Map</strong>:</p>
 <ul>
@@ -889,6 +914,7 @@
 <li>A quick-launch panel to run frequently used scripts in one click</li>
 <li>Built-in syntax checker and a bilingual reference guide</li>
 <li>Card names accept the localized display name, English name, or CardTag</li>
+<li>Card lookup by name also accepts card aliases</li>
 <li>Supports conditions, loops, variables, and sub-script calls</li>
 <li>Selector condition filters: <code>[in:location]</code>, <code>[has:item]</code>, <code>[attribute&gt;value]</code>, comma-combinable</li>
 <li><code>liquid_merge</code> command to consolidate same-type liquids</li>
@@ -1001,76 +1027,90 @@ given the URL above.</p>
   <div class="layout">
     <aside class="sidebar" lang="zh"><ul>
 <li><a href="#changelog-zh-h2-1">完整更新历史</a></li>
-<li><a href="#changelog-zh-h2-2">V3.5.1 (2026/08/28)</a></li>
-<li><a href="#changelog-zh-h2-3">V3.5 (2026/08/21)</a></li>
-<li><a href="#changelog-zh-h2-4">V3.4 (2026/08/19)</a></li>
-<li><a href="#changelog-zh-h2-5">V3.3 (2026/06/23)</a></li>
-<li><a href="#changelog-zh-h2-6">V3.2.1 (2026/06/21)</a></li>
-<li><a href="#changelog-zh-h2-7">V3.2.0 (2026/06/12)</a></li>
-<li><a href="#changelog-zh-h2-8">V3.1.0 (2026/06/05)</a></li>
-<li><a href="#changelog-zh-h2-9">V3.0.0 (2026/05/31)</a></li>
-<li><a href="#changelog-zh-h2-10">V2.6.3 (2026/04/19)</a></li>
-<li><a href="#changelog-zh-h2-11">V2.6.0 (2026/04/19)</a></li>
-<li><a href="#changelog-zh-h2-12">V2.5.4 (2026/04/17)</a></li>
-<li><a href="#changelog-zh-h2-13">V2.5.2 (2026/04/16)</a></li>
-<li><a href="#changelog-zh-h2-14">V2.5.1 (2026/04/16)</a></li>
-<li><a href="#changelog-zh-h2-15">V2.5 (2026/04/09)</a></li>
-<li><a href="#changelog-zh-h2-16">V2.4 (2026/03/28)</a></li>
-<li><a href="#changelog-zh-h2-17">V2.3 (2026/03/22)</a></li>
-<li><a href="#changelog-zh-h2-18">V2.2.1 (2026/03/21)</a></li>
-<li><a href="#changelog-zh-h2-19">V2.2 (2026/03/20)</a></li>
-<li><a href="#changelog-zh-h2-20">V2.1 (2026/03/17)</a></li>
-<li><a href="#changelog-zh-h2-21">V2.0 (2026/03/12)</a></li>
-<li><a href="#changelog-zh-h2-22">V1.5 (2026/02/04)</a></li>
-<li><a href="#changelog-zh-h2-23">V1.4 (2026/01/28)</a></li>
-<li><a href="#changelog-zh-h2-24">V1.3 (2026/01/20)</a></li>
-<li><a href="#changelog-zh-h2-25">V1.2 (2026/01/18)</a></li>
-<li><a href="#changelog-zh-h2-26">V1.1.0 (2026/01/11)</a></li>
-<li><a href="#changelog-zh-h2-27">V1.0.6 (2026/01/06)</a></li>
-<li><a href="#changelog-zh-h2-28">V1.0.4 (2025/12/05)</a></li>
-<li><a href="#changelog-zh-h2-29">V1.0.3 (2025/08/10)</a></li>
-<li><a href="#changelog-zh-h2-30">V1.0.2 (2025/07/31)</a></li>
-<li><a href="#changelog-zh-h2-31">V1.0.1 (2025/07/27)</a></li>
-<li><a href="#changelog-zh-h2-32">V1.0.0 (2025/07/20)</a></li>
+<li><a href="#changelog-zh-h2-2">V3.6 (2026/12/01)</a></li>
+<li><a href="#changelog-zh-h2-3">V3.5.1 (2026/08/28)</a></li>
+<li><a href="#changelog-zh-h2-4">V3.5 (2026/08/21)</a></li>
+<li><a href="#changelog-zh-h2-5">V3.4 (2026/08/19)</a></li>
+<li><a href="#changelog-zh-h2-6">V3.3 (2026/06/23)</a></li>
+<li><a href="#changelog-zh-h2-7">V3.2.1 (2026/06/21)</a></li>
+<li><a href="#changelog-zh-h2-8">V3.2.0 (2026/06/12)</a></li>
+<li><a href="#changelog-zh-h2-9">V3.1.0 (2026/06/05)</a></li>
+<li><a href="#changelog-zh-h2-10">V3.0.0 (2026/05/31)</a></li>
+<li><a href="#changelog-zh-h2-11">V2.6.3 (2026/04/19)</a></li>
+<li><a href="#changelog-zh-h2-12">V2.6.0 (2026/04/19)</a></li>
+<li><a href="#changelog-zh-h2-13">V2.5.4 (2026/04/17)</a></li>
+<li><a href="#changelog-zh-h2-14">V2.5.2 (2026/04/16)</a></li>
+<li><a href="#changelog-zh-h2-15">V2.5.1 (2026/04/16)</a></li>
+<li><a href="#changelog-zh-h2-16">V2.5 (2026/04/09)</a></li>
+<li><a href="#changelog-zh-h2-17">V2.4 (2026/03/28)</a></li>
+<li><a href="#changelog-zh-h2-18">V2.3 (2026/03/22)</a></li>
+<li><a href="#changelog-zh-h2-19">V2.2.1 (2026/03/21)</a></li>
+<li><a href="#changelog-zh-h2-20">V2.2 (2026/03/20)</a></li>
+<li><a href="#changelog-zh-h2-21">V2.1 (2026/03/17)</a></li>
+<li><a href="#changelog-zh-h2-22">V2.0 (2026/03/12)</a></li>
+<li><a href="#changelog-zh-h2-23">V1.5 (2026/02/04)</a></li>
+<li><a href="#changelog-zh-h2-24">V1.4 (2026/01/28)</a></li>
+<li><a href="#changelog-zh-h2-25">V1.3 (2026/01/20)</a></li>
+<li><a href="#changelog-zh-h2-26">V1.2 (2026/01/18)</a></li>
+<li><a href="#changelog-zh-h2-27">V1.1.0 (2026/01/11)</a></li>
+<li><a href="#changelog-zh-h2-28">V1.0.6 (2026/01/06)</a></li>
+<li><a href="#changelog-zh-h2-29">V1.0.4 (2025/12/05)</a></li>
+<li><a href="#changelog-zh-h2-30">V1.0.3 (2025/08/10)</a></li>
+<li><a href="#changelog-zh-h2-31">V1.0.2 (2025/07/31)</a></li>
+<li><a href="#changelog-zh-h2-32">V1.0.1 (2025/07/27)</a></li>
+<li><a href="#changelog-zh-h2-33">V1.0.0 (2025/07/20)</a></li>
 </ul>
 </aside>
     <aside class="sidebar" lang="en"><ul>
 <li><a href="#changelog-en-h2-1">Full Changelog</a></li>
-<li><a href="#changelog-en-h2-2">V3.5.1 (2026/08/28)</a></li>
-<li><a href="#changelog-en-h2-3">V3.5 (2026/08/21)</a></li>
-<li><a href="#changelog-en-h2-4">V3.4 (2026/08/19)</a></li>
-<li><a href="#changelog-en-h2-5">V3.3 (2026/06/23)</a></li>
-<li><a href="#changelog-en-h2-6">V3.2.1 (2026/06/21)</a></li>
-<li><a href="#changelog-en-h2-7">V3.2.0 (2026/06/12)</a></li>
-<li><a href="#changelog-en-h2-8">V3.1.0 (2026/06/05)</a></li>
-<li><a href="#changelog-en-h2-9">V3.0.0 (2026/05/31)</a></li>
-<li><a href="#changelog-en-h2-10">V2.6.3 (2026/04/19)</a></li>
-<li><a href="#changelog-en-h2-11">V2.6.0 (2026/04/19)</a></li>
-<li><a href="#changelog-en-h2-12">V2.5.4 (2026/04/16)</a></li>
-<li><a href="#changelog-en-h2-13">V2.5.2 (2026/04/16)</a></li>
-<li><a href="#changelog-en-h2-14">V2.5.1 (2026/04/16)</a></li>
-<li><a href="#changelog-en-h2-15">V2.5 (2026/04/09)</a></li>
-<li><a href="#changelog-en-h2-16">V2.4 (2026/03/28)</a></li>
-<li><a href="#changelog-en-h2-17">V2.3 (2026/03/22)</a></li>
-<li><a href="#changelog-en-h2-18">V2.2.1 (2026/03/21)</a></li>
-<li><a href="#changelog-en-h2-19">V2.2 (2026/03/20)</a></li>
-<li><a href="#changelog-en-h2-20">V2.1 (2026/03/17)</a></li>
-<li><a href="#changelog-en-h2-21">V2.0 (2026/03/12)</a></li>
-<li><a href="#changelog-en-h2-22">V1.5 (2026/02/04)</a></li>
-<li><a href="#changelog-en-h2-23">V1.4 (2026/01/28)</a></li>
-<li><a href="#changelog-en-h2-24">V1.3 (2026/01/20)</a></li>
-<li><a href="#changelog-en-h2-25">V1.2 (2026/01/18)</a></li>
-<li><a href="#changelog-en-h2-26">V1.1.0 (2026/01/11)</a></li>
-<li><a href="#changelog-en-h2-27">V1.0.6 (2026/01/06)</a></li>
-<li><a href="#changelog-en-h2-28">V1.0.4 (2025/12/05)</a></li>
-<li><a href="#changelog-en-h2-29">V1.0.3 (2025/08/10)</a></li>
-<li><a href="#changelog-en-h2-30">V1.0.2 (2025/07/31)</a></li>
-<li><a href="#changelog-en-h2-31">V1.0.1 (2025/07/27)</a></li>
-<li><a href="#changelog-en-h2-32">V1.0.0 (2025/07/20)</a></li>
+<li><a href="#changelog-en-h2-2">V3.6 (2026/12/01)</a></li>
+<li><a href="#changelog-en-h2-3">V3.5.1 (2026/08/28)</a></li>
+<li><a href="#changelog-en-h2-4">V3.5 (2026/08/21)</a></li>
+<li><a href="#changelog-en-h2-5">V3.4 (2026/08/19)</a></li>
+<li><a href="#changelog-en-h2-6">V3.3 (2026/06/23)</a></li>
+<li><a href="#changelog-en-h2-7">V3.2.1 (2026/06/21)</a></li>
+<li><a href="#changelog-en-h2-8">V3.2.0 (2026/06/12)</a></li>
+<li><a href="#changelog-en-h2-9">V3.1.0 (2026/06/05)</a></li>
+<li><a href="#changelog-en-h2-10">V3.0.0 (2026/05/31)</a></li>
+<li><a href="#changelog-en-h2-11">V2.6.3 (2026/04/19)</a></li>
+<li><a href="#changelog-en-h2-12">V2.6.0 (2026/04/19)</a></li>
+<li><a href="#changelog-en-h2-13">V2.5.4 (2026/04/16)</a></li>
+<li><a href="#changelog-en-h2-14">V2.5.2 (2026/04/16)</a></li>
+<li><a href="#changelog-en-h2-15">V2.5.1 (2026/04/16)</a></li>
+<li><a href="#changelog-en-h2-16">V2.5 (2026/04/09)</a></li>
+<li><a href="#changelog-en-h2-17">V2.4 (2026/03/28)</a></li>
+<li><a href="#changelog-en-h2-18">V2.3 (2026/03/22)</a></li>
+<li><a href="#changelog-en-h2-19">V2.2.1 (2026/03/21)</a></li>
+<li><a href="#changelog-en-h2-20">V2.2 (2026/03/20)</a></li>
+<li><a href="#changelog-en-h2-21">V2.1 (2026/03/17)</a></li>
+<li><a href="#changelog-en-h2-22">V2.0 (2026/03/12)</a></li>
+<li><a href="#changelog-en-h2-23">V1.5 (2026/02/04)</a></li>
+<li><a href="#changelog-en-h2-24">V1.4 (2026/01/28)</a></li>
+<li><a href="#changelog-en-h2-25">V1.3 (2026/01/20)</a></li>
+<li><a href="#changelog-en-h2-26">V1.2 (2026/01/18)</a></li>
+<li><a href="#changelog-en-h2-27">V1.1.0 (2026/01/11)</a></li>
+<li><a href="#changelog-en-h2-28">V1.0.6 (2026/01/06)</a></li>
+<li><a href="#changelog-en-h2-29">V1.0.4 (2025/12/05)</a></li>
+<li><a href="#changelog-en-h2-30">V1.0.3 (2025/08/10)</a></li>
+<li><a href="#changelog-en-h2-31">V1.0.2 (2025/07/31)</a></li>
+<li><a href="#changelog-en-h2-32">V1.0.1 (2025/07/27)</a></li>
+<li><a href="#changelog-en-h2-33">V1.0.0 (2025/07/20)</a></li>
 </ul>
 </aside>
     <article class="content" lang="zh"><h2 id="changelog-zh-h2-1">完整更新历史</h2>
-<h2 id="changelog-zh-h2-2">V3.5.1 (2026/08/28)</h2>
+<h2 id="changelog-zh-h2-2">V3.6 (2026/12/01)</h2>
+<ul>
+<li>适配游戏 0.70 更新，修复属性、状态与界面在新版下的显示和读取问题</li>
+<li>[数显] 属性与效果提示显示所在地点和作用环境，同一属性在不同地点的修正分开显示</li>
+<li>[数显] 动作提示新增「至少耗时」</li>
+<li>[实时 Wiki] 新增交易价值索引，修复皮革、奶酪等卡价值缺失</li>
+<li>[地图] 室外地图新增蜂箱标记与详情，修复实例化环境地图连线悬空</li>
+<li>[脚本] 编辑器资源加载失败时明确报错；按名称查找卡牌支持别名</li>
+<li>修复官方复用词条导致的错译，补充 0.70 新词条，统一「伴侣」为「同伴」</li>
+<li>修复搬家工具误列 NPC 卡牌、杜松丛养分条显示异常、权重蓝图快速建造产出不符</li>
+<li>卡片改名与条件别名在背包等位置正确显示</li>
+</ul>
+<h2 id="changelog-zh-h2-3">V3.5.1 (2026/08/28)</h2>
 <ul>
 <li>兼容游戏 0.67 版本</li>
 <li>补充同伴系统自定义翻译覆盖</li>
@@ -1080,7 +1120,7 @@ given the URL above.</p>
 <li>修复克隆 NPC 搜索不到和按钮跳转失败的问题</li>
 <li>修复自定义翻译覆盖问题，优先使用游戏原生翻译</li>
 </ul>
-<h2 id="changelog-zh-h2-3">V3.5 (2026/08/21)</h2>
+<h2 id="changelog-zh-h2-4">V3.5 (2026/08/21)</h2>
 <ul>
 <li>[万能修改器] 新增自定义 Durability 进度条：可将任意属性以进度条形式显示在卡面上，支持自定义高度、标签、颜色</li>
 <li>[万能修改器] 新增新建 NPC，可拥有多个同类型 NPC 同伴</li>
@@ -1090,7 +1130,7 @@ given the URL above.</p>
 <li>修复蓝图队列自动研究顺序错误</li>
 <li>[脚本] 修复 <code>if</code> 条件中 <code>inventory</code> 属性始终返回 0 的 bug</li>
 </ul>
-<h2 id="changelog-zh-h2-4">V3.4 (2026/08/19)</h2>
+<h2 id="changelog-zh-h2-5">V3.4 (2026/08/19)</h2>
 <ul>
 <li>全新 LiveWiki 前端</li>
 <li>万能修改器新增 NPC 创建/删除</li>
@@ -1103,7 +1143,7 @@ given the URL above.</p>
 <li>修复研究队列已完成项残留、&quot;所有卡牌可删除&quot;对部分类型无效</li>
 <li>兼容游戏 0.66 版本</li>
 </ul>
-<h2 id="changelog-zh-h2-5">V3.3 (2026/06/23)</h2>
+<h2 id="changelog-zh-h2-6">V3.3 (2026/06/23)</h2>
 <ul>
 <li>新增蓝图研究排队：研究完成后自动开始下一个；tooltip 显示研究时长</li>
 <li>新增卡牌/NPC 基础数据自定义：替换图片、修改数值属性</li>
@@ -1116,7 +1156,7 @@ given the URL above.</p>
 <li>[脚本] 快捷面板优化</li>
 <li>修复正式版游戏提示更新测试版 WikiMod 的错误</li>
 </ul>
-<h2 id="changelog-zh-h2-6">V3.2.1 (2026/06/21)</h2>
+<h2 id="changelog-zh-h2-7">V3.2.1 (2026/06/21)</h2>
 <ul>
 <li>兼容 0.65</li>
 <li>[数显] 统一衰减显示为&quot;下次执行倍率&quot;语义，tooltip 增加衰减剩余时间</li>
@@ -1127,7 +1167,7 @@ given the URL above.</p>
 <li>在选项菜单 WikiMod 设置区增加&quot;更多设置&quot;按钮</li>
 <li>支持虚空世界（Env_HollowWorld）环境</li>
 </ul>
-<h2 id="changelog-zh-h2-7">V3.2.0 (2026/06/12)</h2>
+<h2 id="changelog-zh-h2-8">V3.2.0 (2026/06/12)</h2>
 <ul>
 <li>新增 <strong>AI 助手对接（MCP）</strong>：支持 Claude Desktop / Claude Code / Codex / Cherry Studio / Cline / Cursor / ChatGPT 桌面端等客户端，让 AI 直接读取游戏状态、查 Wiki、自动写脚本并运行</li>
 <li>[实时 Wiki] 新增战斗系统页面（敌人列表、战斗系统总览）</li>
@@ -1141,7 +1181,7 @@ given the URL above.</p>
 <li>优化种田属性显示</li>
 <li>修正实时 Wiki / 脚本编辑器在某些情况下页面跳转异常的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-8">V3.1.0 (2026/06/05)</h2>
+<h2 id="changelog-zh-h2-9">V3.1.0 (2026/06/05)</h2>
 <ul>
 <li>全新高级脚本编辑器：语法高亮、代码自动补全、实时语法检查、一键运行 / 停止、运行日志、一键打开脚本文件夹、中英双语界面</li>
 <li>新增&quot;自动进入上次存档&quot;：启动游戏后自动加载上一次的存档（可在设置中开关）</li>
@@ -1156,7 +1196,7 @@ given the URL above.</p>
 <li>[数显] 修正同堆叠中不同名卡牌的名称显示</li>
 <li>[实时 Wiki] 修正 NPC 页面显示问题</li>
 </ul>
-<h2 id="changelog-zh-h2-9">V3.0.0 (2026/05/31)</h2>
+<h2 id="changelog-zh-h2-10">V3.0.0 (2026/05/31)</h2>
 <ul>
 <li>新增脚本系统：用几行文本自动执行卡牌动作，支持条件、循环、独立快捷键</li>
 <li>全新实时 Wiki：与在线版基本对齐的本地 Wiki，无需联网、数据实时、Mod 兼容、中英日三语</li>
@@ -1180,7 +1220,7 @@ given the URL above.</p>
 <li>兼容 0.64</li>
 <li>WikiMod 徽章等内容默认关闭，如需体验需手动开启</li>
 </ul>
-<h2 id="changelog-zh-h2-10">V2.6.3 (2026/04/19)</h2>
+<h2 id="changelog-zh-h2-11">V2.6.3 (2026/04/19)</h2>
 <ul>
 <li>兼容 0.62d</li>
 <li>F2 界面中增加复制调试信息和打开存档上报文件夹的按钮</li>
@@ -1196,7 +1236,7 @@ given the URL above.</p>
 <li>[数显] 修正 NPC 刷新条件中的小时显示不正确的问题</li>
 <li>[数显] 补充未满足条件时的当前值显示</li>
 </ul>
-<h2 id="changelog-zh-h2-11">V2.6.0 (2026/04/19)</h2>
+<h2 id="changelog-zh-h2-12">V2.6.0 (2026/04/19)</h2>
 <ul>
 <li>[万能修改器] 支持修改游戏原生快捷键</li>
 <li>[万能修改器] 支持卡牌获取 x10</li>
@@ -1206,24 +1246,24 @@ given the URL above.</p>
 <li>[成就徽章] 修正彩灯收起后消失的问题</li>
 <li>优化下载中文翻译文件的体验</li>
 </ul>
-<h2 id="changelog-zh-h2-12">V2.5.4 (2026/04/17)</h2>
+<h2 id="changelog-zh-h2-13">V2.5.4 (2026/04/17)</h2>
 <ul>
 <li>支持更新中文翻译文件</li>
 <li>[地图] 修正建造中的道路和狩猎围栏也会显示在地图上的问题</li>
 <li>[数显] 显示 NPC 的刷新条件</li>
 <li>修正了一处可能导致加载界面崩溃的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-13">V2.5.2 (2026/04/16)</h2>
+<h2 id="changelog-zh-h2-14">V2.5.2 (2026/04/16)</h2>
 <ul>
 <li>[数显] 显示属性转移</li>
 <li>[万能修改器] 修正修改卡牌属性时上限不正确的问题</li>
 <li>增加更多空值保护</li>
 </ul>
-<h2 id="changelog-zh-h2-14">V2.5.1 (2026/04/16)</h2>
+<h2 id="changelog-zh-h2-15">V2.5.1 (2026/04/16)</h2>
 <ul>
 <li>兼容游戏 0.62</li>
 </ul>
-<h2 id="changelog-zh-h2-15">V2.5 (2026/04/09)</h2>
+<h2 id="changelog-zh-h2-16">V2.5 (2026/04/09)</h2>
 <ul>
 <li>新增快捷背包栏。在角色负重入口附近增加了一个快捷背包入口，当鼠标移入时会显示已装备的背包，点击可以快速进入</li>
 <li>新增记忆场上卡牌位置功能。拖动卡牌排序时会记忆相对位置, 再次将卡牌放入场上时会优先放在之前的位置（依然使用&quot;优化卡牌入场位置&quot;开关）</li>
@@ -1248,7 +1288,7 @@ given the URL above.</p>
 <li>[万能修改器] 修正了无法正常移除剧情特质的问题</li>
 <li>[BugFix] 修正某些情况下 CTRL 整组移动不生效的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-16">V2.4 (2026/03/28)</h2>
+<h2 id="changelog-zh-h2-17">V2.4 (2026/03/28)</h2>
 <ul>
 <li>新增 WikiMod 成就系列（徽章、神秘石像、奖品）</li>
 <li>[数显] 显示蓝图条件的属性需求</li>
@@ -1261,7 +1301,7 @@ given the URL above.</p>
 <li>[地图] 优化地图节点提示详情，增加当前属性显示</li>
 <li>[BugFix] 修正了加载存档后，时间提示消失的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-17">V2.3 (2026/03/22)</h2>
+<h2 id="changelog-zh-h2-18">V2.3 (2026/03/22)</h2>
 <ul>
 <li>[数显] 动作提示中显示可能减少耗时的条件</li>
 <li>[数显] 卡牌提示中显示被动状态效果</li>
@@ -1273,11 +1313,11 @@ given the URL above.</p>
 <li>[地图] 室内地图显示更多房间种类</li>
 <li>[BugFix] 修正菜园内的作物不显示进度条的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-18">V2.2.1 (2026/03/21)</h2>
+<h2 id="changelog-zh-h2-19">V2.2.1 (2026/03/21)</h2>
 <ul>
 <li>修正菜园内的作物不显示进度条的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-19">V2.2 (2026/03/20)</h2>
+<h2 id="changelog-zh-h2-20">V2.2 (2026/03/20)</h2>
 <ul>
 <li>[数显] 显示未解锁卡牌解锁条件</li>
 <li>[数显] 显示转化暂停的原因</li>
@@ -1294,7 +1334,7 @@ given the URL above.</p>
 <li>增加更多容错，以兼容其他 Mod</li>
 <li>修正蓝图要求提示中包含了不可用物品的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-20">V2.1 (2026/03/17)</h2>
+<h2 id="changelog-zh-h2-21">V2.1 (2026/03/17)</h2>
 <ul>
 <li>新增环境修改器，可以调整游戏中一些全局速率（入口：万能修改器 - 世界环境修改）</li>
 <li>新增搬家工具，将当前地图的任意物体（包括房间）一键迁移至其他地图（入口：万能修改器 - 搬家工具）</li>
@@ -1308,7 +1348,7 @@ given the URL above.</p>
 <li>修正森林猛兽的提示显示不正确的问题</li>
 <li>修正作物进度条影响卡牌拖拽的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-21">V2.0 (2026/03/12)</h2>
+<h2 id="changelog-zh-h2-22">V2.0 (2026/03/12)</h2>
 <ul>
 <li>全新数显（覆盖更多场景、更多数据）。默认会覆盖其他数显，可在设置中选择关闭</li>
 <li>新增快速查找功能。支持查找当前地图卡牌、指定蓝图、相关地图</li>
@@ -1319,7 +1359,7 @@ given the URL above.</p>
 <li>万能修改器中可修改各功能快捷键</li>
 <li>修正地图界面自动寻路路线不合理的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-22">V1.5 (2026/02/04)</h2>
+<h2 id="changelog-zh-h2-23">V1.5 (2026/02/04)</h2>
 <ul>
 <li>高级角色信息页面（按 <code>C</code> 开启）</li>
 <li>支持重命名所有卡牌</li>
@@ -1328,7 +1368,7 @@ given the URL above.</p>
 <li>修正修改器无法给物品附魔的问题</li>
 <li>修正游戏 0.58 字段问题</li>
 </ul>
-<h2 id="changelog-zh-h2-23">V1.4 (2026/01/28)</h2>
+<h2 id="changelog-zh-h2-24">V1.4 (2026/01/28)</h2>
 <ul>
 <li>支持显示战斗详细日志（默认关闭）</li>
 <li>支持禁用动物脚印（默认关闭）</li>
@@ -1340,14 +1380,14 @@ given the URL above.</p>
 <li>修复卡牌不存在时打开万能修改器报错的问题</li>
 <li>修复蓝图显示有时不正常的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-24">V1.3 (2026/01/20)</h2>
+<h2 id="changelog-zh-h2-25">V1.3 (2026/01/20)</h2>
 <ul>
 <li>增加卡牌属性变化箭头显示</li>
 <li>增加场景负重显示</li>
 <li>修复瞬移导致无法保存的问题</li>
 <li>修复无法关闭陷阱警报的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-25">V1.2 (2026/01/18)</h2>
+<h2 id="changelog-zh-h2-26">V1.2 (2026/01/18)</h2>
 <ul>
 <li>增加提醒功能（动物即将到来提醒、陷阱触发提醒）（默认关闭）</li>
 <li>增加卡牌入场时自动找位置功能（默认关闭）</li>
@@ -1362,13 +1402,13 @@ given the URL above.</p>
 <li>[万能修改器] 支持固定条目到修改器首页</li>
 <li>[万能修改器] 修复无法修改状态的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-26">V1.1.0 (2026/01/11)</h2>
+<h2 id="changelog-zh-h2-27">V1.1.0 (2026/01/11)</h2>
 <ul>
 <li>增加万能修改器</li>
 <li>优化地图，增加洞穴地图跳转，显示陷阱 / 作物详细信息</li>
 <li>增加蓝图信息</li>
 </ul>
-<h2 id="changelog-zh-h2-27">V1.0.6 (2026/01/06)</h2>
+<h2 id="changelog-zh-h2-28">V1.0.6 (2026/01/06)</h2>
 <ul>
 <li>可从地图直接向目的地移动</li>
 <li>显示 NPC 刷新时间</li>
@@ -1376,7 +1416,7 @@ given the URL above.</p>
 <li>显示天气预报</li>
 <li>显示重量信息</li>
 </ul>
-<h2 id="changelog-zh-h2-28">V1.0.4 (2025/12/05)</h2>
+<h2 id="changelog-zh-h2-29">V1.0.4 (2025/12/05)</h2>
 <ul>
 <li>支持官方地图数据</li>
 <li>地图显示动物数据详情和行为预览</li>
@@ -1384,14 +1424,14 @@ given the URL above.</p>
 <li>显示气温详情</li>
 <li>优化室内地图显示</li>
 </ul>
-<h2 id="changelog-zh-h2-29">V1.0.3 (2025/08/10)</h2>
+<h2 id="changelog-zh-h2-30">V1.0.3 (2025/08/10)</h2>
 <ul>
 <li>增加快速添加物品功能</li>
 <li>增加 Mod 设置</li>
 <li>增加食物得分显示</li>
 <li>室内地图可切换至室外地图</li>
 </ul>
-<h2 id="changelog-zh-h2-30">V1.0.2 (2025/07/31)</h2>
+<h2 id="changelog-zh-h2-31">V1.0.2 (2025/07/31)</h2>
 <ul>
 <li>增加室内地图</li>
 <li>兼容 CSTI，内置 wiki 兼容 Mod</li>
@@ -1400,12 +1440,12 @@ given the URL above.</p>
 <li>修正探索界面地图缩放不正确的问题</li>
 <li>修改部分配色</li>
 </ul>
-<h2 id="changelog-zh-h2-31">V1.0.1 (2025/07/27)</h2>
+<h2 id="changelog-zh-h2-32">V1.0.1 (2025/07/27)</h2>
 <ul>
 <li>增加已触发的陷阱 / 成熟的田地状态显示</li>
 <li>修正已修路区域显示不正确的问题</li>
 </ul>
-<h2 id="changelog-zh-h2-32">V1.0.0 (2025/07/20)</h2>
+<h2 id="changelog-zh-h2-33">V1.0.0 (2025/07/20)</h2>
 <ul>
 <li>按 M 打开游戏内地图</li>
 <li>卡牌 / 状态详情界面增加内置 Wiki</li>
@@ -1413,7 +1453,19 @@ given the URL above.</p>
 </ul>
 </article>
     <article class="content" lang="en"><h2 id="changelog-en-h2-1">Full Changelog</h2>
-<h2 id="changelog-en-h2-2">V3.5.1 (2026/08/28)</h2>
+<h2 id="changelog-en-h2-2">V3.6 (2026/12/01)</h2>
+<ul>
+<li>Adapted to game version 0.70, fixing stat, status and UI display and reading issues under the new version</li>
+<li>[Detail Tooltip] Stat and effect tooltips now show the current location and affected environment; modifiers for the same stat in different locations are listed separately</li>
+<li>[Detail Tooltip] Action tooltips now show &quot;Minimum Time&quot;</li>
+<li>[Live Wiki] Added a trading value index; fixed missing values for leather, cheese and similar cards</li>
+<li>[Map] Outdoor map now marks bee skeps with details; fixed dangling map links for instanced environments</li>
+<li>[Script] Script editor now reports clearly when resources fail to load; card lookup by name supports aliases</li>
+<li>Fixed mistranslations caused by reused localization keys, added new entries for game 0.70, and unified the companion term</li>
+<li>Fixed moving tool listing NPC cards, juniper bush nutrient bar display, and quick-build output mismatch for weighted blueprints</li>
+<li>Card renamed and conditional aliases now display correctly in inventories and elsewhere</li>
+</ul>
+<h2 id="changelog-en-h2-3">V3.5.1 (2026/08/28)</h2>
 <ul>
 <li>Compatible with game version 0.67</li>
 <li>Added partner system custom translation overrides</li>
@@ -1423,7 +1475,7 @@ given the URL above.</p>
 <li>Fixed cloned NPC not searchable and button navigation failure</li>
 <li>Fixed custom translation override issue, now prioritizes native game translations</li>
 </ul>
-<h2 id="changelog-en-h2-3">V3.5 (2026/08/21)</h2>
+<h2 id="changelog-en-h2-4">V3.5 (2026/08/21)</h2>
 <ul>
 <li>[Anything Mod] Added custom Durability progress bar: display any attribute as a progress bar on card face, with customizable height, label, and colors</li>
 <li>[Anything Mod] Added NPC duplication, allowing multiple companions of the same type</li>
@@ -1433,7 +1485,7 @@ given the URL above.</p>
 <li>Fixed blueprint queue auto-research picking lowest priority item</li>
 <li>[Script] Fixed <code>inventory</code> attribute always returning 0 in <code>if</code> conditions</li>
 </ul>
-<h2 id="changelog-en-h2-4">V3.4 (2026/08/19)</h2>
+<h2 id="changelog-en-h2-5">V3.4 (2026/08/19)</h2>
 <ul>
 <li>All-new LiveWiki frontend</li>
 <li>Anything Mod: added NPC create / delete</li>
@@ -1446,7 +1498,7 @@ given the URL above.</p>
 <li>Fixed research queue completed items lingering; fixed &quot;all cards deletable&quot; not working for some types</li>
 <li>Compatible with game version 0.66</li>
 </ul>
-<h2 id="changelog-en-h2-5">V3.3 (2026/06/23)</h2>
+<h2 id="changelog-en-h2-6">V3.3 (2026/06/23)</h2>
 <ul>
 <li>Added blueprint research queue: automatically starts the next research upon completion; tooltip shows research duration</li>
 <li>Added card/NPC base data customization: replace images and modify numeric attributes</li>
@@ -1459,7 +1511,7 @@ given the URL above.</p>
 <li>[Script] Quick panel improvements</li>
 <li>Fixed release version incorrectly prompting to update beta WikiMod</li>
 </ul>
-<h2 id="changelog-en-h2-6">V3.2.1 (2026/06/21)</h2>
+<h2 id="changelog-en-h2-7">V3.2.1 (2026/06/21)</h2>
 <ul>
 <li>Compatible with game version 0.65</li>
 <li>[Detail Tooltip] Unified decay display to &quot;next execution multiplier&quot; semantics; tooltip now shows remaining decay time</li>
@@ -1470,7 +1522,7 @@ given the URL above.</p>
 <li>Added &quot;More Settings&quot; button in the WikiMod options menu section</li>
 <li>Added support for Hollow World (Env_HollowWorld) environment</li>
 </ul>
-<h2 id="changelog-en-h2-7">V3.2.0 (2026/06/12)</h2>
+<h2 id="changelog-en-h2-8">V3.2.0 (2026/06/12)</h2>
 <ul>
 <li>Added <strong>AI Assistant Integration (MCP)</strong>: works with Claude Desktop / Claude Code / Codex / Cherry Studio / Cline / Cursor / ChatGPT Desktop and other MCP clients; lets AI read game state, browse the Wiki, and auto-write &amp; run scripts</li>
 <li>[Live Wiki] Added Encounter System page (enemy list, encounter overview)</li>
@@ -1484,7 +1536,7 @@ given the URL above.</p>
 <li>Improved farming attribute display</li>
 <li>Fixed page navigation fallback issues in Live Wiki / Script Editor under certain conditions</li>
 </ul>
-<h2 id="changelog-en-h2-8">V3.1.0 (2026/06/05)</h2>
+<h2 id="changelog-en-h2-9">V3.1.0 (2026/06/05)</h2>
 <ul>
 <li>All-new advanced script editor: syntax highlighting, code autocomplete, live syntax checking, one-click run / stop, run logs, open-scripts-folder, bilingual UI</li>
 <li>Added &quot;Auto-Load Last Save&quot;: automatically loads your most recent save on game launch (toggleable in settings)</li>
@@ -1499,7 +1551,7 @@ given the URL above.</p>
 <li>[Detail Tooltip] Fixed name display for differently-named cards within the same stack</li>
 <li>[Live Wiki] Fixed NPC page display issue</li>
 </ul>
-<h2 id="changelog-en-h2-9">V3.0.0 (2026/05/31)</h2>
+<h2 id="changelog-en-h2-10">V3.0.0 (2026/05/31)</h2>
 <ul>
 <li>New Script System: automate card actions with a few lines of text; supports conditions, loops, and dedicated hotkeys</li>
 <li>New Live Wiki: a local wiki mostly aligned with the online web wiki — no internet required, live data, mod-aware, in Chinese / English / Japanese</li>
@@ -1523,7 +1575,7 @@ given the URL above.</p>
 <li>Compatible with 0.64</li>
 <li>WikiMod badges and related content are off by default</li>
 </ul>
-<h2 id="changelog-en-h2-10">V2.6.3 (2026/04/19)</h2>
+<h2 id="changelog-en-h2-11">V2.6.3 (2026/04/19)</h2>
 <ul>
 <li>Compatible with 0.62d</li>
 <li>Added buttons in the F2 screen to copy debug info and open the save-report folder</li>
@@ -1539,7 +1591,7 @@ given the URL above.</p>
 <li>[Detail Tooltip] Fixed incorrect hour display in NPC respawn conditions</li>
 <li>[Detail Tooltip] Added current-value display when conditions are not met</li>
 </ul>
-<h2 id="changelog-en-h2-11">V2.6.0 (2026/04/19)</h2>
+<h2 id="changelog-en-h2-12">V2.6.0 (2026/04/19)</h2>
 <ul>
 <li>[Anything Mod] Supports modifying native game hotkeys</li>
 <li>[Anything Mod] Supports getting cards x10</li>
@@ -1549,24 +1601,24 @@ given the URL above.</p>
 <li>[Achievement Badges] Fixed colored lights disappearing after being put away</li>
 <li>Optimized downloading Chinese translation files</li>
 </ul>
-<h2 id="changelog-en-h2-12">V2.5.4 (2026/04/16)</h2>
+<h2 id="changelog-en-h2-13">V2.5.4 (2026/04/16)</h2>
 <ul>
 <li>Supports updating Chinese translation files</li>
 <li>[Map] Fixed an issue where roads and hunting fences under construction were also shown on the map</li>
 <li>[Detail Tooltip] Shows NPC respawn conditions</li>
 <li>Fixed a potential crash on the loading screen</li>
 </ul>
-<h2 id="changelog-en-h2-13">V2.5.2 (2026/04/16)</h2>
+<h2 id="changelog-en-h2-14">V2.5.2 (2026/04/16)</h2>
 <ul>
 <li>[Detail Tooltip] Shows attribute transfer</li>
 <li>[Anything Mod] Fixed an incorrect upper limit when modifying card attributes</li>
 <li>Added more null checks for better stability</li>
 </ul>
-<h2 id="changelog-en-h2-14">V2.5.1 (2026/04/16)</h2>
+<h2 id="changelog-en-h2-15">V2.5.1 (2026/04/16)</h2>
 <ul>
 <li>Compatible with game 0.62</li>
 </ul>
-<h2 id="changelog-en-h2-15">V2.5 (2026/04/09)</h2>
+<h2 id="changelog-en-h2-16">V2.5 (2026/04/09)</h2>
 <ul>
 <li>Added Quick Backpack Bar. A quick backpack entry is now shown near the character carry-weight UI; hover shows equipped backpacks and click opens quickly</li>
 <li>Added remembered on-field card positions. When sorting cards by dragging, relative positions are remembered; cards prefer previous positions when placed again (still controlled by &quot;Optimize Card Placement&quot;)</li>
@@ -1591,7 +1643,7 @@ given the URL above.</p>
 <li>[Anything Mod] Fixed an issue where story perks could not be removed correctly</li>
 <li>[BugFix] Fixed cases where CTRL stack move did not work</li>
 </ul>
-<h2 id="changelog-en-h2-16">V2.4 (2026/03/28)</h2>
+<h2 id="changelog-en-h2-17">V2.4 (2026/03/28)</h2>
 <ul>
 <li>Added WikiMod achievement series (badges, mysterious statues, rewards)</li>
 <li>[Detail Tooltip] Shows attribute requirements in blueprint conditions</li>
@@ -1604,7 +1656,7 @@ given the URL above.</p>
 <li>[Map] Optimized map node tooltip details and added current attributes display</li>
 <li>[BugFix] Fixed time hints disappearing after loading a save</li>
 </ul>
-<h2 id="changelog-en-h2-17">V2.3 (2026/03/22)</h2>
+<h2 id="changelog-en-h2-18">V2.3 (2026/03/22)</h2>
 <ul>
 <li>[Detail Tooltip] Action tooltips now show conditions that may reduce required time</li>
 <li>[Detail Tooltip] Card tooltips now show passive status effects</li>
@@ -1616,11 +1668,11 @@ given the URL above.</p>
 <li>[Map] Indoor map now displays more room types</li>
 <li>[BugFix] Fixed crops in gardens not displaying progress bars</li>
 </ul>
-<h2 id="changelog-en-h2-18">V2.2.1 (2026/03/21)</h2>
+<h2 id="changelog-en-h2-19">V2.2.1 (2026/03/21)</h2>
 <ul>
 <li>Fixed crops in gardens not displaying progress bars</li>
 </ul>
-<h2 id="changelog-en-h2-19">V2.2 (2026/03/20)</h2>
+<h2 id="changelog-en-h2-20">V2.2 (2026/03/20)</h2>
 <ul>
 <li>[Detail Tooltip] Shows unlock conditions for locked cards</li>
 <li>[Detail Tooltip] Shows reasons for paused conversions</li>
@@ -1637,7 +1689,7 @@ given the URL above.</p>
 <li>Added more error tolerance for better compatibility with other mods</li>
 <li>Fixed blueprint requirement hints including unavailable items</li>
 </ul>
-<h2 id="changelog-en-h2-20">V2.1 (2026/03/17)</h2>
+<h2 id="changelog-en-h2-21">V2.1 (2026/03/17)</h2>
 <ul>
 <li>Added Environment Settings to adjust some global rates in-game (Entry: Anything Mod → World Environment Settings)</li>
 <li>Added Move Tool to migrate any object (including rooms) on the current map to other maps in one click (Entry: Anything Mod → Move Tool)</li>
@@ -1651,7 +1703,7 @@ given the URL above.</p>
 <li>Fixed incorrect prompt display for forest beast encounters</li>
 <li>Fixed crop progress bars affecting card dragging</li>
 </ul>
-<h2 id="changelog-en-h2-21">V2.0 (2026/03/12)</h2>
+<h2 id="changelog-en-h2-22">V2.0 (2026/03/12)</h2>
 <ul>
 <li>Brand-new Detail Tooltip (covers more scenes and more data). By default this overrides other tooltip mods and can be disabled in settings</li>
 <li>Added Quick Find feature</li>
@@ -1662,7 +1714,7 @@ given the URL above.</p>
 <li>Added shortcut key customization for Anything Mod features</li>
 <li>Fixed unreasonable auto-pathing routes on map UI</li>
 </ul>
-<h2 id="changelog-en-h2-22">V1.5 (2026/02/04)</h2>
+<h2 id="changelog-en-h2-23">V1.5 (2026/02/04)</h2>
 <ul>
 <li>Advanced character info page (press <code>C</code>)</li>
 <li>Support renaming all cards</li>
@@ -1671,7 +1723,7 @@ given the URL above.</p>
 <li>Fixed issue where modifier could not enchant items</li>
 <li>Fixed field compatibility issues with game version 0.58</li>
 </ul>
-<h2 id="changelog-en-h2-23">V1.4 (2026/01/28)</h2>
+<h2 id="changelog-en-h2-24">V1.4 (2026/01/28)</h2>
 <ul>
 <li>Support detailed encounter logs (off by default)</li>
 <li>Support disabling animal tracks (off by default)</li>
@@ -1683,14 +1735,14 @@ given the URL above.</p>
 <li>Fixed error when opening Anything Mod if card does not exist</li>
 <li>Fixed occasional blueprint display issues</li>
 </ul>
-<h2 id="changelog-en-h2-24">V1.3 (2026/01/20)</h2>
+<h2 id="changelog-en-h2-25">V1.3 (2026/01/20)</h2>
 <ul>
 <li>Added card stat-change arrow indicators</li>
 <li>Added scene carry-weight display</li>
 <li>Fixed save issue caused by teleport</li>
 <li>Fixed inability to disable trap alarms</li>
 </ul>
-<h2 id="changelog-en-h2-25">V1.2 (2026/01/18)</h2>
+<h2 id="changelog-en-h2-26">V1.2 (2026/01/18)</h2>
 <ul>
 <li>Added alerts (animal incoming alert, trap triggered alert) (off by default)</li>
 <li>Added auto card placement on card entry (off by default)</li>
@@ -1705,13 +1757,13 @@ given the URL above.</p>
 <li>[Anything Mod] Support pinning entries to Anything home</li>
 <li>[Anything Mod] Fixed inability to modify statuses</li>
 </ul>
-<h2 id="changelog-en-h2-26">V1.1.0 (2026/01/11)</h2>
+<h2 id="changelog-en-h2-27">V1.1.0 (2026/01/11)</h2>
 <ul>
 <li>Added Anything Mod</li>
 <li>Optimized map, added cave map jump, and detailed trap/crop status display</li>
 <li>Added blueprint info display</li>
 </ul>
-<h2 id="changelog-en-h2-27">V1.0.6 (2026/01/06)</h2>
+<h2 id="changelog-en-h2-28">V1.0.6 (2026/01/06)</h2>
 <ul>
 <li>Move directly to destination from map</li>
 <li>Show NPC respawn time</li>
@@ -1719,7 +1771,7 @@ given the URL above.</p>
 <li>Show weather forecast</li>
 <li>Show weight info</li>
 </ul>
-<h2 id="changelog-en-h2-28">V1.0.4 (2025/12/05)</h2>
+<h2 id="changelog-en-h2-29">V1.0.4 (2025/12/05)</h2>
 <ul>
 <li>Support official map data</li>
 <li>Map displays detailed animal data and behavior preview</li>
@@ -1727,14 +1779,14 @@ given the URL above.</p>
 <li>Show detailed temperature info</li>
 <li>Optimized indoor map display</li>
 </ul>
-<h2 id="changelog-en-h2-29">V1.0.3 (2025/08/10)</h2>
+<h2 id="changelog-en-h2-30">V1.0.3 (2025/08/10)</h2>
 <ul>
 <li>Added quick add item feature</li>
 <li>Added mod settings</li>
 <li>Added food score display</li>
 <li>Indoor map can switch to outdoor map</li>
 </ul>
-<h2 id="changelog-en-h2-30">V1.0.2 (2025/07/31)</h2>
+<h2 id="changelog-en-h2-31">V1.0.2 (2025/07/31)</h2>
 <ul>
 <li>Added indoor map</li>
 <li>Compatible with CSTI; built-in wiki supports mods</li>
@@ -1743,12 +1795,12 @@ given the URL above.</p>
 <li>Fixed incorrect zoom in exploration map</li>
 <li>Adjusted part of color scheme</li>
 </ul>
-<h2 id="changelog-en-h2-31">V1.0.1 (2025/07/27)</h2>
+<h2 id="changelog-en-h2-32">V1.0.1 (2025/07/27)</h2>
 <ul>
 <li>Added display for triggered traps / mature fields</li>
 <li>Fixed incorrect display on paved areas</li>
 </ul>
-<h2 id="changelog-en-h2-32">V1.0.0 (2025/07/20)</h2>
+<h2 id="changelog-en-h2-33">V1.0.0 (2025/07/20)</h2>
 <ul>
 <li>Press M to open in-game map</li>
 <li>Added built-in wiki on card/status detail pages</li>
