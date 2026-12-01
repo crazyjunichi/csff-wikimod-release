@@ -338,10 +338,11 @@
 </ul>
 <h2 id="latest-zh-h2-3">二、优化</h2>
 <ul>
-<li>适配游戏 0.70 更新，修复属性、状态与界面在新版下的显示和读取问题</li>
+<li>适配游戏 0.70 更新，修复属性、状态、界面与后台功能（版本检查、翻译更新、音效等）在新版下的显示、读取与失效问题</li>
 <li>属性与效果提示显示所在地点和作用环境（指定、标签、相邻环境），同一属性在不同地点的修正分开显示</li>
 <li>动作提示顶部新增「至少耗时」</li>
-<li>修复官方复用词条导致的错译，补充 0.70 新词条，统一「伴侣」为「同伴」</li>
+<li>室外地图改为分帧绘制，打开大地图更流畅；节点与 NPC 提示改为悬停时生成</li>
+<li>修复官方复用词条导致的错译（远端修正可在设置中关闭），补充 0.70 新词条，统一「伴侣」为「同伴」</li>
 <li>卡片改名与条件别名在背包等位置正确显示</li>
 </ul>
 <h2 id="latest-zh-h2-4">三、脚本系统</h2>
@@ -351,6 +352,7 @@
 </ul>
 <h2 id="latest-zh-h2-5">四、Bug 修正</h2>
 <ul>
+<li>修复加载旧档时克隆 NPC 丢失生成环境、出现 nowhere to spawn 报错的问题</li>
 <li>修复搬家工具误列 NPC 卡牌</li>
 <li>修复杜松丛养分条显示异常</li>
 <li>修复实例化环境地图连线悬空</li>
@@ -365,10 +367,11 @@
 </ul>
 <h2 id="latest-en-h2-3">2. Improvements</h2>
 <ul>
-<li>Adapted to game version 0.70, fixing stat, status and UI display and reading issues under the new version</li>
+<li>Adapted to game version 0.70, fixing stat, status, UI and background features (version check, translation updates, sound effects, etc.) under the new version</li>
 <li>Stat and effect tooltips now show the current location and affected environment (specific, tagged or adjacent environments); modifiers for the same stat in different locations are listed separately</li>
 <li>Action tooltips now show &quot;Minimum Time&quot; at the top</li>
-<li>Fixed mistranslations caused by reused localization keys, added new entries for game 0.70, and unified the companion term</li>
+<li>The outdoor map is now drawn frame-by-frame for smoother opening on large maps; node and NPC tooltips are generated on hover</li>
+<li>Fixed mistranslations caused by reused localization keys (remote overrides can be disabled in settings), added new entries for game 0.70, and unified the companion term</li>
 <li>Card renamed and conditional aliases now display correctly in inventories and elsewhere</li>
 </ul>
 <h2 id="latest-en-h2-4">3. Script System</h2>
@@ -378,6 +381,7 @@
 </ul>
 <h2 id="latest-en-h2-5">4. Bug Fixes</h2>
 <ul>
+<li>Fixed clone NPCs losing their spawn environment when loading old saves (the &quot;nowhere to spawn&quot; error)</li>
 <li>Fixed the moving tool listing NPC cards</li>
 <li>Fixed juniper bush nutrient bar display</li>
 <li>Fixed dangling map links for instanced environments</li>
@@ -1100,13 +1104,14 @@ given the URL above.</p>
     <article class="content" lang="zh"><h2 id="changelog-zh-h2-1">完整更新历史</h2>
 <h2 id="changelog-zh-h2-2">V3.6 (2026/12/01)</h2>
 <ul>
-<li>适配游戏 0.70 更新，修复属性、状态与界面在新版下的显示和读取问题</li>
+<li>适配游戏 0.70 更新，修复属性、状态、界面与后台功能（版本检查、翻译更新、音效等）在新版下的显示、读取与失效问题</li>
 <li>[数显] 属性与效果提示显示所在地点和作用环境，同一属性在不同地点的修正分开显示</li>
 <li>[数显] 动作提示新增「至少耗时」</li>
 <li>[实时 Wiki] 新增交易价值索引，修复皮革、奶酪等卡价值缺失</li>
-<li>[地图] 室外地图新增蜂箱标记与详情，修复实例化环境地图连线悬空</li>
+<li>[地图] 室外地图新增蜂箱标记与详情，修复实例化环境地图连线悬空；大地图改为分帧绘制，打开更流畅</li>
 <li>[脚本] 编辑器资源加载失败时明确报错；按名称查找卡牌支持别名</li>
-<li>修复官方复用词条导致的错译，补充 0.70 新词条，统一「伴侣」为「同伴」</li>
+<li>修复官方复用词条导致的错译（远端修正可在设置中关闭），补充 0.70 新词条，统一「伴侣」为「同伴」</li>
+<li>修复加载旧档时克隆 NPC 丢失生成环境、出现 nowhere to spawn 报错的问题</li>
 <li>修复搬家工具误列 NPC 卡牌、杜松丛养分条显示异常、权重蓝图快速建造产出不符</li>
 <li>卡片改名与条件别名在背包等位置正确显示</li>
 </ul>
@@ -1455,14 +1460,15 @@ given the URL above.</p>
     <article class="content" lang="en"><h2 id="changelog-en-h2-1">Full Changelog</h2>
 <h2 id="changelog-en-h2-2">V3.6 (2026/12/01)</h2>
 <ul>
-<li>Adapted to game version 0.70, fixing stat, status and UI display and reading issues under the new version</li>
+<li>Adapted to game version 0.70, fixing stat, status, UI and background features (version check, translation updates, sound effects, etc.) under the new version</li>
 <li>[Detail Tooltip] Stat and effect tooltips now show the current location and affected environment; modifiers for the same stat in different locations are listed separately</li>
 <li>[Detail Tooltip] Action tooltips now show &quot;Minimum Time&quot;</li>
 <li>[Live Wiki] Added a trading value index; fixed missing values for leather, cheese and similar cards</li>
-<li>[Map] Outdoor map now marks bee skeps with details; fixed dangling map links for instanced environments</li>
+<li>[Map] Outdoor map now marks bee skeps with details and fixes dangling map links for instanced environments; large maps are drawn frame-by-frame for smoother opening</li>
 <li>[Script] Script editor now reports clearly when resources fail to load; card lookup by name supports aliases</li>
-<li>Fixed mistranslations caused by reused localization keys, added new entries for game 0.70, and unified the companion term</li>
-<li>Fixed moving tool listing NPC cards, juniper bush nutrient bar display, and quick-build output mismatch for weighted blueprints</li>
+<li>Fixed mistranslations caused by reused localization keys (remote overrides can be disabled in settings), added new entries for game 0.70, and unified the companion term</li>
+<li>Fixed clone NPCs losing their spawn environment when loading old saves (the &quot;nowhere to spawn&quot; error)</li>
+<li>Fixed the moving tool listing NPC cards, juniper bush nutrient bar display, and quick-build output mismatch for weighted blueprints</li>
 <li>Card renamed and conditional aliases now display correctly in inventories and elsewhere</li>
 </ul>
 <h2 id="changelog-en-h2-3">V3.5.1 (2026/08/28)</h2>

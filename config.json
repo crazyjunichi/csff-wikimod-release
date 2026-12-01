@@ -41,10 +41,6 @@
       {
         "fromModVersion": "3.6",
         "requiredGameVersion": "0.0.65.0"
-      },
-      {
-        "fromModVersion": "3.7.0",
-        "requiredGameVersion": "0.0.80.0"
       }
     ]
   },
