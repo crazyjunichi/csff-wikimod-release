@@ -335,16 +335,16 @@
 <section class="panel" data-id="latest">
   <div class="layout">
     <aside class="sidebar" lang="zh"><ul>
-<li><a href="#latest-zh-h2-1">V4.0 (2026/12/08)</a></li>
+<li><a href="#latest-zh-h2-1">V4.0 (2026/12/13)</a></li>
 <li><a href="#latest-zh-h2-7">V3.6 (2026/12/01)</a></li>
 </ul>
 </aside>
     <aside class="sidebar" lang="en"><ul>
-<li><a href="#latest-en-h2-1">V4.0 (2026/12/08)</a></li>
+<li><a href="#latest-en-h2-1">V4.0 (2026/12/13)</a></li>
 <li><a href="#latest-en-h2-7">V3.6 (2026/12/01)</a></li>
 </ul>
 </aside>
-    <article class="content" lang="zh"><h2 id="latest-zh-h2-1">V4.0 (2026/12/08)</h2>
+    <article class="content" lang="zh"><h2 id="latest-zh-h2-1">V4.0 (2026/12/13)</h2>
 <blockquote>
 <p>本次更新加入内置 AI 助手：可以在游戏里和 AI 对话、和 NPC 聊天，还能用说话的方式指挥同伴。AI 功能默认关闭，需要先在游戏选项中开启。</p>
 </blockquote>
@@ -425,7 +425,7 @@
 <li><strong>状态变化趋势</strong>：开启「日记本」后，可在状态详情弹窗的「变化趋势」标签页查看状态随游戏时间变化的折线图。</li>
 <li>NPC 特质悬停显示完整效果提示。</li>
 <li><strong>NPC 职责</strong>：在万能修改器的 NPC 详情中展开「职责与权重」，可查看各项职责的权重和不可选原因。</li>
-<li><strong>支持游戏窗口文件拖放（仅 Windows）</strong>：把 .dll 拖到游戏窗口可安装 mod（重启生效），把 .wks 拖入可加入脚本目录；同名文件会弹窗确认覆盖。</li>
+<li><strong>支持游戏窗口文件拖放（仅 Windows）</strong>：把 .dll 拖到游戏窗口可安装 mod（重启生效），把 .wks 或 .js 拖入可加入脚本目录；同名文件会弹窗确认覆盖。</li>
 </ul>
 <h2 id="latest-zh-h2-7">V3.6 (2026/12/01)</h2>
 <h2 id="latest-zh-h2-8">一、新功能</h2>
@@ -456,7 +456,7 @@
 <li>修复权重蓝图快速建造产出与游戏不一致</li>
 </ul>
 </article>
-    <article class="content" lang="en"><h2 id="latest-en-h2-1">V4.0 (2026/12/08)</h2>
+    <article class="content" lang="en"><h2 id="latest-en-h2-1">V4.0 (2026/12/13)</h2>
 <blockquote>
 <p>This update adds a built-in AI assistant: chat with an AI, talk to companions, and give your companion orders in plain language. AI features are off by default and must be enabled in the game options first.</p>
 </blockquote>
@@ -537,7 +537,7 @@
 <li><strong>Status trends</strong> — Enable the Game Journal to see how a status changes over in-game time in the &quot;Trend&quot; tab of its details window.</li>
 <li>NPC perks now show full effects on hover.</li>
 <li><strong>NPC duties</strong> — In the Anything Mod, open an NPC's details and expand <strong>Duties &amp; Weights</strong> to see each duty's weight and why it may be blocked.</li>
-<li><strong>Game window file drag-and-drop (Windows only)</strong> — Drop a .dll onto the game window to install a mod (takes effect after restart), or a .wks to add it to the script folder. The game asks before replacing a file with the same name.</li>
+<li><strong>Game window file drag-and-drop (Windows only)</strong> — Drop a .dll onto the game window to install a mod (takes effect after restart), or a .wks or .js to add it to the script folder. The game asks before replacing a file with the same name.</li>
 </ul>
 <h2 id="latest-en-h2-7">V3.6 (2026/12/01)</h2>
 <h2 id="latest-en-h2-8">1. New Features</h2>
@@ -866,6 +866,7 @@
 <ul>
 <li><code>.dll</code>：放入 <code>BepInEx/plugins</code>，重启游戏后作为 mod 生效</li>
 <li><code>.wks</code>：放入脚本目录 <code>BepInEx/config/WikiMod/Scripts/</code>，脚本列表立即刷新</li>
+<li><code>.js</code>：放入同一脚本目录，可在快捷面板直接运行，也可在网页版脚本编辑器中打开和运行</li>
 <li>目标已有同名文件时弹出确认框，可选择覆盖或取消</li>
 </ul>
 <h3 id="features-zh-h2-5-h3-3">🤖 内置 AI 助手（游戏内对话）</h3>
@@ -1130,6 +1131,7 @@
 <ul>
 <li><code>.dll</code>: copied to <code>BepInEx/plugins</code> and loaded as a mod after restarting the game</li>
 <li><code>.wks</code>: copied to the script folder <code>BepInEx/config/WikiMod/Scripts/</code>, and the script list refreshes immediately</li>
+<li><code>.js</code>: copied to the same script folder. Run it from the quick panel, or open and run it in the web script editor</li>
 <li>If a file with the same name already exists, a dialog asks whether to overwrite or cancel</li>
 </ul>
 <h3 id="features-en-h2-5-h3-3">🤖 Built-in AI Assistant (In-Game Chat)</h3>
@@ -1278,7 +1280,7 @@ given the URL above.</p>
   <div class="layout">
     <aside class="sidebar" lang="zh"><ul>
 <li><a href="#changelog-zh-h2-1">完整更新历史</a></li>
-<li><a href="#changelog-zh-h2-2">V4.0 (2026/12/08)</a></li>
+<li><a href="#changelog-zh-h2-2">V4.0 (2026/12/13)</a></li>
 <li><a href="#changelog-zh-h2-3">V3.6 (2026/12/01)</a></li>
 <li><a href="#changelog-zh-h2-4">V3.5.1 (2026/08/28)</a></li>
 <li><a href="#changelog-zh-h2-5">V3.5 (2026/08/21)</a></li>
@@ -1315,7 +1317,7 @@ given the URL above.</p>
 </aside>
     <aside class="sidebar" lang="en"><ul>
 <li><a href="#changelog-en-h2-1">Full Changelog</a></li>
-<li><a href="#changelog-en-h2-2">V4.0 (2026/12/08)</a></li>
+<li><a href="#changelog-en-h2-2">V4.0 (2026/12/13)</a></li>
 <li><a href="#changelog-en-h2-3">V3.6 (2026/12/01)</a></li>
 <li><a href="#changelog-en-h2-4">V3.5.1 (2026/08/28)</a></li>
 <li><a href="#changelog-en-h2-5">V3.5 (2026/08/21)</a></li>
@@ -1351,7 +1353,7 @@ given the URL above.</p>
 </ul>
 </aside>
     <article class="content" lang="zh"><h2 id="changelog-zh-h2-1">完整更新历史</h2>
-<h2 id="changelog-zh-h2-2">V4.0 (2026/12/08)</h2>
+<h2 id="changelog-zh-h2-2">V4.0 (2026/12/13)</h2>
 <ul>
 <li>[AI] 新增游戏内 AI 助手，可查询攻略、物品和当前状态，也可授权助手操作游戏。</li>
 <li>[AI] 可和同伴聊天、下达指令。同伴会记住重要经历，也会主动搭话。</li>
@@ -1363,7 +1365,8 @@ given the URL above.</p>
 <li>[其他] 脚本可操作同伴的物品、装备和职责，查询 NPC 信息，并将卡牌绑定到职责。</li>
 <li>[其他] 外部 AI 工具可读取游戏日记和更精确地查看 Wiki 条目。</li>
 <li>[其他] 主播模式支持采集动态 Wiki 窗口、NPC 对话窗口和 AI 助手窗口（仅 Windows）。</li>
-<li>[其他] 支持游戏窗口文件拖放（仅 Windows），可拖入 .dll 安装 mod 或拖入 .wks 导入脚本，覆盖前会询问确认。</li>
+<li>[其他] 支持游戏窗口文件拖放（仅 Windows），可拖入 .dll 安装 mod，或拖入 .wks/.js 导入脚本，覆盖前会询问确认。</li>
+<li>[脚本] 快捷面板支持直接运行磁盘上的 JS 脚本及其相对导入，保留游戏内参数弹窗。</li>
 <li>[其他] 开启「日记本」后，可在状态详情中查看变化折线图。</li>
 <li>[其他] 室外地图地点提示显示海拔，当前地下地点卡显示深度。</li>
 <li>[其他] NPC 特质显示完整效果。</li>
@@ -1724,7 +1727,7 @@ given the URL above.</p>
 </ul>
 </article>
     <article class="content" lang="en"><h2 id="changelog-en-h2-1">Full Changelog</h2>
-<h2 id="changelog-en-h2-2">V4.0 (2026/12/08)</h2>
+<h2 id="changelog-en-h2-2">V4.0 (2026/12/13)</h2>
 <ul>
 <li>[AI] The in-game AI Assistant can look up strategies, items and your current status. You can give it permission to act in the game.</li>
 <li>[AI] Talk to companions and give them orders. They remember important experiences and can start conversations on their own.</li>
@@ -1736,7 +1739,8 @@ given the URL above.</p>
 <li>[Other] Scripts can manage companion items, equipment and duties, look up NPC information and assign cards to duties.</li>
 <li>[Other] External AI tools can read the game journal and look up specific details in Wiki entries.</li>
 <li>[Other] Streamer Mode lets streaming software capture the Live Wiki, NPC chat and AI Assistant windows (Windows only).</li>
-<li>[Other] Drop a .dll onto the game window to install a mod or a .wks to import a script (Windows only). The game asks before replacing a file.</li>
+<li>[Other] Drop a .dll onto the game window to install a mod, or a .wks/.js to import a script (Windows only). The game asks before replacing a file.</li>
+<li>[Scripts] Run JavaScript files and their relative imports directly from the quick panel, with support for in-game parameter prompts.</li>
 <li>[Other] Enable the Game Journal to see a trend chart in the status details window.</li>
 <li>[Other] Outdoor map tooltips show altitude, and your current underground location card shows depth.</li>
 <li>[Other] NPC perks display their full effects.</li>

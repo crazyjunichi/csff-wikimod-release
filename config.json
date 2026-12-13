@@ -54,8 +54,8 @@
   },
   "ext": {
     "localization": {
-      "minSupportedGameVersion": "0.0.68.0",
-      "maxSupportedGameVersion": "0.0.68.9"
+      "minSupportedGameVersion": "0.0.70.1",
+      "maxSupportedGameVersion": "0.0.70.9"
     }
   }
 }
