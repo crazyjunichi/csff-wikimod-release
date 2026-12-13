@@ -63,6 +63,18 @@
 
   .spacer { flex: 1; }
 
+  .edition-select {
+    background: var(--color-card);
+    color: var(--color-parchment);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .edition-select:focus-visible { outline: 2px solid var(--color-accent-light); }
+
   .lang-switch {
     display: flex; gap: 0;
     border: 1px solid var(--color-border);
@@ -94,9 +106,11 @@
     .lang-btn { padding: 5px 10px; font-size: 12px; }
   }
 
-  /* ===== 语言切换 ===== */
+  /* ===== 语言与版本切换 ===== */
   body[data-lang="zh"] [lang="en"],
-  body[data-lang="en"] [lang="zh"] { display: none !important; }
+  body[data-lang="en"] [lang="zh"],
+  body[data-edition="modern"] [data-doc="legacy"],
+  body[data-edition="legacy"] [data-doc="modern"] { display: none !important; }
 
   /* ===== 内容布局 ===== */
   .layout {
@@ -142,6 +156,7 @@
     border-left-color: var(--color-accent);
   }
   aside.sidebar a.lvl-3 { padding-left: 28px; font-size: 12.5px; color: var(--color-muted); }
+  aside.sidebar a.section-link { font-weight: 700; color: var(--color-parchment); }
 
   /* ===== 文章内容样式 ===== */
   article.content {
@@ -156,6 +171,8 @@
   }
 
   article h1 { font-size: 26px; margin: 0 0 16px; color: var(--color-parchment); }
+  article [id] { scroll-margin-top: 72px; }
+  article section + section { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--color-border); }
   article h2 {
     font-size: 22px; margin: 32px 0 14px;
     padding-bottom: 8px;
@@ -244,7 +261,7 @@
   }
 </style>
 </head>
-<body data-lang="zh">
+<body data-lang="zh" data-edition="modern">
 
 <header class="topbar">
   <div class="brand">
@@ -253,6 +270,10 @@
     <span class="sub" lang="en">Script System Guide</span>
   </div>
   <div class="spacer"></div>
+  <select id="edition-select" class="edition-select" aria-label="脚本版本">
+    <option value="modern">JS</option>
+    <option value="legacy">旧脚本（.wks）</option>
+  </select>
   <div class="lang-switch">
     <button type="button" class="lang-btn" data-target="zh">中</button>
     <button type="button" class="lang-btn" data-target="en">EN</button>
@@ -260,7 +281,57 @@
 </header>
 
 <div class="layout">
-  <aside class="sidebar" lang="zh"><ul>
+  <aside class="sidebar" lang="zh" data-doc="modern"><ul>
+<li><a href="#zh-getting-started" class="section-link">JS 脚本新手指南</a></li>
+<li><a href="#zh-start-h2-1">1. 运行第一个脚本</a></li>
+<li><a href="#zh-start-h2-2">2. 单文件批量砍树</a></li>
+<li><a href="#zh-start-h2-3">3. 多文件 JS：复用挑选斧头的函数</a></li>
+<li><a href="#zh-start-h2-4">4. 停止脚本并查看日志</a></li>
+<li><a href="#zh-start-h2-5">5. 用参数表单选择要查找的卡牌</a></li>
+<li><a href="#zh-api-reference" class="section-link">JS 脚本 API 参考</a></li>
+<li><a href="#zh-api-h2-1">游戏 API</a></li>
+<li><a href="#zh-api-h2-2">枚举与定义目录</a></li>
+<li><a href="#zh-api-h2-3">脚本界面、日志与命令设置</a></li>
+<li><a href="#zh-api-h2-4">调试操作</a></li>
+<li><a href="#zh-api-h2-5">类型索引</a></li>
+<li><a href="#zh-api-h2-5-h3-1" class="lvl-3">Card</a></li>
+<li><a href="#zh-api-h2-5-h3-2" class="lvl-3">CardSnapshot 与 CardContents</a></li>
+<li><a href="#zh-api-h2-5-h3-3" class="lvl-3">CardQuery 与 NpcQuery</a></li>
+<li><a href="#zh-api-h2-5-h3-4" class="lvl-3">位置与耐久类型</a></li>
+<li><a href="#zh-api-h2-5-h3-5" class="lvl-3">Stat 与 ValueRange</a></li>
+<li><a href="#zh-api-h2-5-h3-6" class="lvl-3">Npc、库存与职责</a></li>
+<li><a href="#zh-api-h2-5-h3-7" class="lvl-3">InteractionPreview</a></li>
+<li><a href="#zh-api-h2-5-h3-8" class="lvl-3">Action、Blueprint 与 LiquidTransferResult</a></li>
+<li><a href="#zh-api-h2-5-h3-9" class="lvl-3">Dialogue 与 DialogueOption</a></li>
+<li><a href="#zh-api-h2-5-h3-10" class="lvl-3">Choice 与 Field</a></li>
+</ul>
+</aside>
+  <aside class="sidebar" lang="en" data-doc="modern"><ul>
+<li><a href="#en-getting-started" class="section-link">Getting Started with JS Scripts</a></li>
+<li><a href="#en-start-h2-1">1. Run your first script</a></li>
+<li><a href="#en-start-h2-2">2. Chop multiple trees from a single file</a></li>
+<li><a href="#en-start-h2-3">3. Reuse the axe selection function across JS files</a></li>
+<li><a href="#en-start-h2-4">4. Stop a script and check the log</a></li>
+<li><a href="#en-start-h2-5">5. Use a parameter form to choose a card</a></li>
+<li><a href="#en-api-reference" class="section-link">JS Script API Reference</a></li>
+<li><a href="#en-api-h2-1">Game API</a></li>
+<li><a href="#en-api-h2-2">Enums and definition catalogs</a></li>
+<li><a href="#en-api-h2-3">Prompts, logging, and command settings</a></li>
+<li><a href="#en-api-h2-4">Debug operations</a></li>
+<li><a href="#en-api-h2-5">Type index</a></li>
+<li><a href="#en-api-h2-5-h3-1" class="lvl-3">Card</a></li>
+<li><a href="#en-api-h2-5-h3-2" class="lvl-3">CardSnapshot and CardContents</a></li>
+<li><a href="#en-api-h2-5-h3-3" class="lvl-3">CardQuery and NpcQuery</a></li>
+<li><a href="#en-api-h2-5-h3-4" class="lvl-3">Location and durability types</a></li>
+<li><a href="#en-api-h2-5-h3-5" class="lvl-3">Stat and ValueRange</a></li>
+<li><a href="#en-api-h2-5-h3-6" class="lvl-3">Npc, inventory, and duties</a></li>
+<li><a href="#en-api-h2-5-h3-7" class="lvl-3">InteractionPreview</a></li>
+<li><a href="#en-api-h2-5-h3-8" class="lvl-3">Action, Blueprint, and LiquidTransferResult</a></li>
+<li><a href="#en-api-h2-5-h3-9" class="lvl-3">Dialogue and DialogueOption</a></li>
+<li><a href="#en-api-h2-5-h3-10" class="lvl-3">Choice and Field</a></li>
+</ul>
+</aside>
+  <aside class="sidebar" lang="zh" data-doc="legacy"><ul>
 <li><a href="#zh-h2-1">1. 快速入门</a></li>
 <li><a href="#zh-h2-2">2. 基础概念</a></li>
 <li><a href="#zh-h2-2-h3-1" class="lvl-3">什么是脚本</a></li>
@@ -304,7 +375,7 @@
 <li><a href="#zh-h2-8">8. 提示与技巧</a></li>
 </ul>
 </aside>
-  <aside class="sidebar" lang="en"><ul>
+  <aside class="sidebar" lang="en" data-doc="legacy"><ul>
 <li><a href="#en-h2-1">1. Quick Start</a></li>
 <li><a href="#en-h2-2">2. Basics</a></li>
 <li><a href="#en-h2-2-h3-1" class="lvl-3">What is a Script</a></li>
@@ -348,7 +419,1026 @@
 <li><a href="#en-h2-8">8. Tips and Tricks</a></li>
 </ul>
 </aside>
-  <article class="content" lang="zh"><h1 id="wikimod">WikiMod 脚本系统使用指南</h1>
+  <article class="content" lang="zh" data-doc="modern"><section id="zh-getting-started"><h1 id="js">JS 脚本新手指南</h1>
+<h2 id="zh-start-h2-1">1. 运行第一个脚本</h2>
+<p>在游戏中打开 WikiMod 脚本编辑器，点工具栏的 <code>＋</code>，选择「JS 脚本」，输入名称 <code>first-script</code>。编辑器会保存为 <code>first-script.js</code>。用下面的代码替换编辑器里的入口函数。</p>
+<pre><code class="language-js">export default function () {
+  console.log(&quot;我的第一个脚本运行了&quot;);
+}
+</code></pre>
+<p>点「保存」，再点「运行」。展开编辑器底部的「运行日志」，可以看到这句话。以后每次运行，编辑器都会调用当前文件的默认导出函数。<code>game</code>、<code>script</code> 和 <code>console</code> 可以直接使用。</p>
+<p>脚本直接保存到 <code>BepInEx/config/WikiMod/Scripts/</code>。点「打开脚本文件夹」可以用外部编辑器修改文件，也可以把 <code>.js</code> 文件放进去。回到编辑器打开脚本列表即可刷新，运行前会读取磁盘上的最新版本。若同一个文件在两边都有未保存的编辑冲突，先保留编辑器里的内容，再重新打开文件核对。</p>
+<h2 id="zh-start-h2-2">2. 单文件批量砍树</h2>
+<p>准备至少一把有耐久的石斧和一张小橡树，再运行下面的脚本。下例最多砍两棵树。每轮重新查询，挑出耐久最高的石斧，再查找目标。少了工具或目标时，脚本会在日志中提示并结束。</p>
+<pre><code class="language-js">export default function () {
+  const usage = game.enums.durabilities.en.Usage;
+
+  for (let completed = 0; completed &lt; 2; completed++) {
+    const axe = game.cards.query({ durabilities: [usage] })
+      .named(&quot;Axe_Stone&quot;)
+      .where(card =&gt; (card.durabilities.Usage ?? 0) &gt; 0)
+      .orderByDescending(card =&gt; card.durabilities.Usage)
+      .first();
+    const tree = game.cards.find(&quot;TreeSmallOak&quot;);
+    if (!axe || !tree) {
+      console.warn(&quot;缺少可用的石斧或小橡树&quot;);
+      return;
+    }
+
+    axe.interactWith(tree);
+    console.log(&quot;已完成交互&quot;, completed + 1);
+  }
+}
+</code></pre>
+<p><code>.where()</code> 和 <code>.orderByDescending()</code> 读取查询时的属性快照。<code>.first()</code> 返回能执行交互的卡牌引用。<code>interactWith()</code> 完成后，脚本才进入下一轮。参见 <a href="#zh-type-card-query">CardQuery</a> 和 <a href="#zh-type-card">Card</a>。</p>
+<h2 id="zh-start-h2-3">3. 多文件 JS：复用挑选斧头的函数</h2>
+<p>在编辑器里将下面两个 <code>.js</code> 文件建在同一个目录。先创建并保存 <code>choose-axe.js</code>。它用 <code>export</code> 导出 <code>findAxe()</code>，其他脚本也能复用这个函数。</p>
+<p><strong><code>choose-axe.js</code></strong></p>
+<pre><code class="language-js">export function findAxe() {
+  const usage = game.enums.durabilities.en.Usage;
+  return game.cards.query({ durabilities: [usage] })
+    .named(&quot;Axe_Stone&quot;)
+    .where(card =&gt; (card.durabilities.Usage ?? 0) &gt; 0)
+    .orderByDescending(card =&gt; card.durabilities.Usage)
+    .first();
+}
+</code></pre>
+<p>再创建并保存 <code>batch-chop.js</code>，用 <code>import</code> 从同目录导入 <code>findAxe</code>。</p>
+<p><strong><code>batch-chop.js</code></strong></p>
+<pre><code class="language-js">import { findAxe } from &quot;./choose-axe&quot;;
+
+export default function () {
+  for (let completed = 0; completed &lt; 2; completed++) {
+    const axe = findAxe();
+    const tree = game.cards.find(&quot;TreeSmallOak&quot;);
+    if (!axe || !tree) {
+      console.warn(&quot;缺少可用的石斧或小橡树&quot;);
+      return;
+    }
+
+    axe.interactWith(tree);
+    console.log(&quot;已完成交互&quot;, completed + 1);
+  }
+}
+</code></pre>
+<p><code>./</code> 表示从 <code>batch-chop.js</code> 所在目录查找，导入路径可以省略 <code>.js</code>。两个文件都保存后，在编辑器中<strong>选中 <code>batch-chop.js</code>，点「运行」</strong>。它的默认导出函数是命令入口，运行时会调用 <code>choose-axe.js</code>。准备好与单文件示例相同的卡牌，就可以在日志中查看砍树进度。</p>
+<h2 id="zh-start-h2-4">4. 停止脚本并查看日志</h2>
+<p>运行期间可以点编辑器工具栏的 <code>■</code> 停止。已完成的游戏操作不会撤销。要先体验停止流程，可以运行下面的脚本，在等待结束前点 <code>■</code>。日志应显示「开始等待」和停止结果。</p>
+<pre><code class="language-js">export default function () {
+  console.log(&quot;开始等待&quot;);
+  game.wait.seconds(30);
+  console.log(&quot;等待结束&quot;);
+}
+</code></pre>
+<h2 id="zh-start-h2-5">5. 用参数表单选择要查找的卡牌</h2>
+<p>用下面的完整脚本替换刚才的代码。点「运行」后，游戏内会打开参数表单。选择「石斧」或「小橡树」，再点「运行脚本」。日志会显示找到的卡牌，或提示卡牌不在当前可查范围内。这个示例只读取卡牌。</p>
+<pre><code class="language-js">export const command = {
+  title: &quot;查找卡牌&quot;,
+  prompt: &quot;always&quot;,
+  params: {
+    target: {
+      type: &quot;select&quot;,
+      label: &quot;目标卡牌&quot;,
+      default: &quot;Axe_Stone&quot;,
+      options: [
+        { id: &quot;Axe_Stone&quot;, label: &quot;石斧&quot; },
+        { id: &quot;TreeSmallOak&quot;, label: &quot;小橡树&quot; },
+      ],
+    },
+  },
+};
+
+export default function ({ target = &quot;Axe_Stone&quot; }) {
+  const card = game.cards.find(target);
+  if (!card) {
+    console.warn(&quot;没找到卡牌&quot;, target);
+    return;
+  }
+  console.log(&quot;找到卡牌&quot;, card);
+}
+</code></pre>
+<p><code>params</code> 的字段名 <code>target</code> 对应入口函数里的参数。下拉菜单显示 <code>label</code>，脚本收到选项的 <code>id</code>。参数还支持文本、整数和开关。参见 <a href="#zh-type-field">Field</a> 和 <a href="#zh-type-card">Card</a>。</p>
+<p>接下来可以查阅 <a href="#zh-api-reference">JS API 参考</a>。</p>
+</section>
+<section><p><a id="zh-api-reference"></a></p>
+<h1 id="js-api">JS 脚本 API 参考</h1>
+<p>使用 <code>export default function (args)</code> 作为命令入口。游戏 API 同步执行，动作完成后脚本再继续。编辑器直接提供 <code>game</code>、<code>script</code> 和 <code>console</code>。</p>
+<pre><code class="language-js">export default function () {
+  const card = game.cards.find(&quot;石斧&quot;);
+  if (card) console.log(card.name, card.usage);
+}
+</code></pre>
+<h2 id="zh-api-h2-1">游戏 API</h2>
+<p>表中两种写法共用实现。操作实例时，建议从卡牌或 NPC 引用上调用。</p>
+<table>
+<thead>
+<tr>
+<th>调用</th>
+<th>用途与返回值</th>
+<th>等价调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game.cards.query(options?)</code></td>
+<td>创建 <a href="#zh-type-card-query">CardQuery</a>。选项可指定快照里的 <code>stats</code> 和 <code>durabilities</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.cards.find(name)</code></td>
+<td>按本名、当前生效的别名或定义 ID 查找 <a href="#zh-type-card">Card</a>。找不到返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.cards.getCurrentExplorableCard()</code></td>
+<td>获取当前场景的探索卡 <a href="#zh-type-card">Card</a>。场景没有探索卡时返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.cards.require(name)</code></td>
+<td>查找必需的 <a href="#zh-type-card">Card</a>。找不到抛出 <code>CARD_NOT_FOUND</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>card.read()</code></td>
+<td>读取 <a href="#zh-type-card-snapshot">CardSnapshot</a></td>
+<td><code>game.cards.read(card)</code></td>
+</tr>
+<tr>
+<td><code>card.getContents()</code></td>
+<td>读取容器的 <a href="#zh-type-card-contents">CardContents</a></td>
+<td><code>game.cards.getContents(card)</code></td>
+</tr>
+<tr>
+<td><code>card.previewInteractionWith(target)</code></td>
+<td>预览把这张卡拖到目标卡上会发生什么，返回 <a href="#zh-type-interaction-preview">InteractionPreview</a></td>
+<td><code>game.cards.previewInteraction(card, target)</code></td>
+</tr>
+<tr>
+<td><code>card.interactWith(target)</code></td>
+<td>按游戏原生规则执行一次交互，完成后返回</td>
+<td><code>game.cards.interact(card, target)</code></td>
+</tr>
+<tr>
+<td><code>card.getDurability(kindOrName)</code></td>
+<td>读取一项当前耐久。接受 <a href="#zh-type-durability-id">DurabilityId</a>、中文通用名或卡牌显示的属性名。没有对应耐久时返回 <code>null</code>，重名时用枚举消歧</td>
+<td><code>game.cards.getDurability(card, kindOrName)</code></td>
+</tr>
+<tr>
+<td><code>card.getDurabilityRange(kind)</code></td>
+<td>用 <a href="#zh-type-durability-id">DurabilityId</a> 读取 <a href="#zh-type-value-range">ValueRange</a></td>
+<td><code>game.cards.getDurabilityRange(card, kind)</code></td>
+</tr>
+<tr>
+<td><code>card.listDurabilities()</code></td>
+<td>列出该卡实际拥有的 <a href="#zh-type-durability-entry">DurabilityEntry</a></td>
+<td><code>game.cards.listDurabilities(card)</code></td>
+</tr>
+<tr>
+<td><code>card.listActions()</code></td>
+<td>列出作用于该卡的 <a href="#zh-type-action">Action</a>，包含当前不可用的动作</td>
+<td><code>game.actions.list(card)</code></td>
+</tr>
+<tr>
+<td><code>card.findAction(name)</code></td>
+<td>按本地化名称或默认名称找 <a href="#zh-type-action">Action</a>。优先选择可用项，找不到返回 <code>null</code></td>
+<td><code>game.actions.find(name, card)</code></td>
+</tr>
+<tr>
+<td><code>card.performAction(name)</code></td>
+<td>在该卡上按名称查找动作，执行完成后返回</td>
+<td>找到动作时等价于 <code>card.findAction(name)</code> 后调用 <code>action.perform()</code></td>
+</tr>
+<tr>
+<td><code>card.inspect()</code></td>
+<td>打开游戏里的卡牌检查面板</td>
+<td><code>game.ui.inspect(card)</code></td>
+</tr>
+<tr>
+<td><code>card.transferTo(target)</code></td>
+<td>把液体移入目标容器，返回 <a href="#zh-type-liquid-transfer-result">LiquidTransferResult</a></td>
+<td><code>game.liquids.transfer(card, target)</code></td>
+</tr>
+<tr>
+<td><code>game.actions.list()</code></td>
+<td>列出时间和场景中的独立动作</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.actions.find(name)</code></td>
+<td>查找一个独立动作。找不到返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>action.perform()</code></td>
+<td>执行指定 <a href="#zh-type-action">Action</a>，等游戏动作完成</td>
+<td><code>game.actions.perform(action)</code></td>
+</tr>
+<tr>
+<td><code>game.actions.perform(name)</code></td>
+<td>按名称查找并执行时间选项或当前探索卡的动作，例如「休息」或「北方」</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.blueprints.list()</code></td>
+<td>列出当前可用的 <a href="#zh-type-blueprint">Blueprint</a></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.blueprints.find(name)</code></td>
+<td>查找已解锁的蓝图，找不到返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>blueprint.place(count?)</code></td>
+<td>放置蓝图，返回新放置的卡牌引用</td>
+<td><code>game.blueprints.place(blueprintOrName, count?)</code></td>
+</tr>
+<tr>
+<td><code>blueprint.build()</code></td>
+<td>执行原生建造流程</td>
+<td><code>game.blueprints.build(blueprintOrName)</code></td>
+</tr>
+<tr>
+<td><code>game.liquids.merge(cards)</code></td>
+<td>按液体定义归并，返回 <code>{ transfers, moved }</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.stats.find(name)</code></td>
+<td>找到玩家 <a href="#zh-type-stat">Stat</a> 引用，找不到返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.stats.getValue(name)</code></td>
+<td>直接读取玩家状态当前值，找不到返回 <code>null</code></td>
+<td>已有引用时可用 <code>stat.value</code></td>
+</tr>
+<tr>
+<td><code>game.npcs.query(options?)</code></td>
+<td>创建 <a href="#zh-type-npc-query">NpcQuery</a>。<code>scope</code> 可选 <code>current</code> 或 <code>global</code>，<code>stats</code> 指定快照字段</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.npcs.find(name, options?)</code></td>
+<td>查找 <a href="#zh-type-npc">Npc</a>，找不到返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>npc.read()</code></td>
+<td>读取 <a href="#zh-type-npc-snapshot">NpcSnapshot</a></td>
+<td><code>game.npcs.read(npc)</code></td>
+</tr>
+<tr>
+<td><code>npc.getStatValue(name)</code></td>
+<td>直接读取 NPC 状态当前值</td>
+<td><code>game.npcs.getStatValue(npc, name)</code></td>
+</tr>
+<tr>
+<td><code>npc.getStatRange(name)</code></td>
+<td>一次读取 NPC 状态的 <a href="#zh-type-value-range">ValueRange</a></td>
+<td><code>game.npcs.getStatRange(npc, name)</code></td>
+</tr>
+<tr>
+<td><code>npc.getStatRef(name)</code></td>
+<td>创建可按需读取的 <a href="#zh-type-stat">Stat</a> 引用</td>
+<td></td>
+</tr>
+<tr>
+<td><code>npc.listInventory()</code></td>
+<td>列出该 NPC 的 <a href="#zh-type-npc-item">NpcItem</a></td>
+<td><code>game.npcs.listInventory(npc)</code></td>
+</tr>
+<tr>
+<td><code>npc.moveToInventory(card)</code></td>
+<td>将卡牌移入该 NPC 的库存</td>
+<td><code>game.npcs.moveToInventory(npc, card)</code></td>
+</tr>
+<tr>
+<td><code>npc.take(item)</code></td>
+<td>取回指定实例，返回原来的卡牌引用</td>
+<td><code>game.npcs.take(npc, item)</code>、<code>item.take()</code></td>
+</tr>
+<tr>
+<td><code>npc.equip(card)</code></td>
+<td>交付卡牌并让游戏判断是否装备，返回 <a href="#zh-type-equipment-result">EquipmentResult</a></td>
+<td><code>game.npcs.equip(npc, card)</code></td>
+</tr>
+<tr>
+<td><code>npc.unequip(item)</code></td>
+<td>走原生卸装流程，返回 <a href="#zh-type-equipment-result">EquipmentResult</a></td>
+<td><code>game.npcs.unequip(npc, item)</code>、<code>item.unequip()</code></td>
+</tr>
+<tr>
+<td><code>game.dialogue.getCurrent()</code></td>
+<td>读取当前显示的 <a href="#zh-type-dialogue">Dialogue</a> 和本轮可点击的选项。没有对话时返回 <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dialogue.waitForAnswer()</code></td>
+<td>等待玩家作答，返回 <a href="#zh-type-dialogue-option">DialogueOption</a>。对话先关闭或换轮时返回 <code>null</code></td>
+<td><code>game.dialogue.waitForAnswer(dialogue)</code></td>
+</tr>
+<tr>
+<td><code>option.choose()</code></td>
+<td>点击当前轮的原生选项。已经换轮的选项会报错</td>
+<td><code>game.dialogue.choose(option)</code></td>
+</tr>
+<tr>
+<td><code>game.wait.seconds(seconds)</code></td>
+<td>按 Unity 的缩放时间等待指定秒数</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.wait.frames(count)</code></td>
+<td>等待指定帧数</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.wait.until(predicate, options?)</code></td>
+<td>等同步回调返回 <code>true</code>。超过 <code>timeoutSeconds</code> 时返回 <code>false</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.wait.idle(options?)</code></td>
+<td>等游戏空闲。成功返回 <code>true</code>，超时返回 <code>false</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.ui.click(text)</code></td>
+<td>按按钮显示文字点击游戏界面</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>可以直接在当前探索卡上按名执行动作。<code>?.</code> 会在场景没有探索卡时跳过这次调用。移动后，请重新获取当前探索卡再执行下一个动作。</p>
+<pre><code class="language-js">game.cards.getCurrentExplorableCard()?.performAction(&quot;清理&quot;);
+</code></pre>
+<p><code>performAction()</code> 找不到动作时抛出 <code>ACTION_NOT_FOUND</code>，执行条件不满足时抛出 <code>ACTION_UNAVAILABLE</code> 并附带原因，卡牌失效时抛出 <code>STALE_CARD</code>。对于可选动作，可以用 <code>findAction()</code> 读取 <code>available</code> 后再决定是否执行。</p>
+<p><code>listActions()</code> 查单卡动作。要判断石斧拖到小橡树上会触发什么，可以先用 <code>axe.previewInteractionWith(tree)</code>。只有预览结果的 <code>kind</code> 为 <code>&quot;action&quot;</code> 且动作名符合预期时，再按需调用 <code>axe.interactWith(tree)</code>。</p>
+<h2 id="zh-api-h2-2">枚举与定义目录</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game.enums.cards.zh</code>、<code>.en</code>、<code>.id</code></td>
+<td>卡牌中英文名称、条件别名和定义 ID。条件别名只匹配当前生效的实例</td>
+</tr>
+<tr>
+<td><code>game.enums.stats.zh</code>、<code>.en</code>、<code>.id</code></td>
+<td>玩家状态的中英文名称和定义 ID</td>
+</tr>
+<tr>
+<td><code>game.enums.durabilities.zh</code>、<code>.en</code></td>
+<td>固定耐久枚举</td>
+</tr>
+<tr>
+<td><code>game.enums.locations.zh</code>、<code>.en</code></td>
+<td><a href="#zh-type-card-location">CardLocation</a> 的固定枚举</td>
+</tr>
+</tbody>
+</table>
+<p><code>import { CardId, StatId, Durability } from &quot;@wikimod/game&quot;</code> 仍然可用，分别对应 <code>game.enums.cards</code>、<code>game.enums.stats</code> 和 <code>game.enums.durabilities</code>。</p>
+<h2 id="zh-api-h2-3">脚本界面、日志与命令设置</h2>
+<table>
+<thead>
+<tr>
+<th>调用或字段</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script.ui.form(options)</code></td>
+<td>按 <a href="#zh-type-field">Field</a> 定义显示多字段表单。返回按字段名组织的结果，关闭时返回 <code>null</code></td>
+</tr>
+<tr>
+<td><code>script.ui.prompt(options)</code></td>
+<td>请求一段文本。关闭时返回 <code>null</code></td>
+</tr>
+<tr>
+<td><code>script.ui.choose(options)</code></td>
+<td>让玩家选一项，返回 <a href="#zh-type-choice">Choice</a> 的 ID 或 <code>null</code></td>
+</tr>
+<tr>
+<td><code>script.ui.confirm(options)</code></td>
+<td>确认返回 <code>true</code>，拒绝返回 <code>false</code>，关闭返回 <code>null</code></td>
+</tr>
+<tr>
+<td><code>script.ui.alert(message)</code></td>
+<td>显示消息并等待关闭。也可用 <code>game.ui.alert(message)</code></td>
+</tr>
+<tr>
+<td><code>script.ui.toast(message)</code></td>
+<td>显示短提示。也可用 <code>game.ui.toast(message)</code></td>
+</tr>
+<tr>
+<td><code>console.log(...values)</code>、<code>console.info(...values)</code></td>
+<td>输出普通日志。等价于 <code>script.log.info(...values)</code></td>
+</tr>
+<tr>
+<td><code>console.warn(...values)</code>、<code>console.error(...values)</code></td>
+<td>输出警告和错误。分别等价于 <code>script.log.warn</code> 和 <code>script.log.error</code></td>
+</tr>
+<tr>
+<td><code>command.id</code>、<code>command.title</code></td>
+<td>命令稳定标识和显示标题</td>
+</tr>
+<tr>
+<td><code>command.hotkey</code>、<code>command.showResult</code></td>
+<td>设置快捷键和游戏内结果弹窗</td>
+</tr>
+<tr>
+<td><code>command.params</code>、<code>command.prompt</code></td>
+<td>用 <a href="#zh-type-field">Field</a> 定义入口参数。有参数时设置 <code>prompt: &quot;always&quot;</code> 会在运行前打开表单</td>
+</tr>
+</tbody>
+</table>
+<p><code>game.log</code> 同样指向 <code>script.log</code>。直接打印卡牌会展开已有耐久字段，例如 <code>usage</code> 或 <code>liquidAmount</code>。打印状态会带上 <code>value</code>、<code>min</code> 和 <code>max</code>。同一条日志里的重复引用只读取一次。</p>
+<h2 id="zh-api-h2-4">调试操作</h2>
+<table>
+<thead>
+<tr>
+<th>调用</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game.debug.spawn(id)</code></td>
+<td>按定义 ID 生成卡牌并返回 <a href="#zh-type-card">Card</a></td>
+</tr>
+<tr>
+<td><code>game.debug.delete(card)</code></td>
+<td>删除指定卡牌实例。装有固体卡牌的容器须先清空</td>
+</tr>
+<tr>
+<td><code>game.debug.setStat(name, value)</code></td>
+<td>修改玩家状态，返回游戏应用后的值</td>
+</tr>
+<tr>
+<td><code>game.debug.addLiquid(container, liquidId, amount)</code></td>
+<td>向容器注入指定液体，返回实际注入量。容器已满时返回 <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>停止或失败后，运行器会尝试清理本次通过 <code>spawn()</code> 生成的卡牌。已开始的原生动作会先收尾。</p>
+<h2 id="zh-api-h2-5">类型索引</h2>
+<p><a id="zh-type-card"></a></p>
+<h3 id="zh-api-h2-5-h3-1">Card</h3>
+<p><code>id</code> 是定义 ID，<code>instanceId</code> 区分本次运行内的实例，<code>name</code> 是拿到引用时的显示名称。实时属性包括 <code>location</code>、<code>container</code>、<code>spoilage</code>、<code>usage</code>、<code>fuel</code>、<code>progress</code>、<code>special1</code> 至 <code>special4</code>。容器的 <code>liquid</code> 返回液体的 <code>Card | null</code>；<code>liquidAmount</code> 返回实时液体量。引用失效时，后续操作可能抛出 <code>STALE_CARD</code>。</p>
+<p><code>card.dutyAssignments</code> 提供 <a href="#zh-type-duties">Duties</a>，对应原生卡牌检查面板里为 NPC 职责设置的卡牌关联和标签。</p>
+<p><a id="zh-type-card-snapshot"></a>
+<a id="zh-type-card-contents"></a></p>
+<h3 id="zh-api-h2-5-h3-2">CardSnapshot 与 CardContents</h3>
+<p><code>CardSnapshot</code> 是读取时的属性快照，包含标识、位置和选读的耐久或属性。<code>CardContents.items</code> 是按槽位顺序排列的直接内容，每一项都是可操作的 <a href="#zh-type-card">Card</a>。<code>CardContents.liquid</code> 是液体摘要，含 <code>name</code>、<code>modelId</code>、<code>amount</code>、<code>capacity</code>，没有液体时为 <code>null</code>。</p>
+<p><a id="zh-type-card-query"></a>
+<a id="zh-type-npc-query"></a></p>
+<h3 id="zh-api-h2-5-h3-3">CardQuery 与 NpcQuery</h3>
+<p>两种查询均支持 <code>named(name)</code> 按名筛选、<code>where(predicate)</code> 自定义筛选、<code>orderBy(selector)</code> 升序、<code>orderByDescending(selector)</code> 降序、<code>skip(count)</code> 跳过结果及 <code>take(count)</code> 限制数量。用 <code>first()</code>、<code>any()</code>、<code>count()</code> 和 <code>toArray()</code> 分别取第一项、判断存在、计数和取全部结果。</p>
+<p>卡牌查询还支持 <code>withTag(tag)</code> 匹配标签、<code>inLocation(location)</code> 匹配位置或容器名称、<code>containing(name)</code> 匹配容器内容。回调的参数是快照。</p>
+<p><a id="zh-type-card-location"></a>
+<a id="zh-type-durability-id"></a>
+<a id="zh-type-durability-entry"></a></p>
+<h3 id="zh-api-h2-5-h3-4">位置与耐久类型</h3>
+<p><code>CardLocation</code> 包括 <code>hand</code>、<code>equipped</code>、<code>location</code>、<code>base</code> 和 <code>container</code>。<code>DurabilityId</code> 包括 <code>Spoilage</code>、<code>Usage</code>、<code>Fuel</code>、<code>Progress</code>、<code>Special1</code> 至 <code>Special4</code> 及 <code>Liquid</code>。</p>
+<p><code>listDurabilities()</code> 在调用时列出卡牌具备的耐久项。每个 <code>DurabilityEntry</code> 提供 <code>id</code>、<code>name</code> 和实时只读属性 <code>value</code>、<code>min</code>、<code>max</code>。保留条目后再次访问，仍会读取游戏当前值。<code>entry.getRange()</code> 一次读取三个值，游戏未提供的值为 <code>null</code>。</p>
+<p><a id="zh-type-stat"></a>
+<a id="zh-type-value-range"></a></p>
+<h3 id="zh-api-h2-5-h3-5">Stat 与 ValueRange</h3>
+<p><code>Stat</code> 提供 <code>id</code>、<code>name</code> 和实时属性 <code>value</code>、<code>min</code>、<code>max</code>。<code>stat.getRange()</code> 一次返回 <code>ValueRange</code>，三个值来自同一次读取。游戏未提供的值为 <code>null</code>。</p>
+<p><a id="zh-type-npc"></a>
+<a id="zh-type-npc-snapshot"></a>
+<a id="zh-type-npc-item"></a>
+<a id="zh-type-equipment-result"></a>
+<a id="zh-type-duties"></a></p>
+<h3 id="zh-api-h2-5-h3-6">Npc、库存与职责</h3>
+<p><code>NpcSnapshot</code> 含 <code>allied</code>、<code>canTrade</code>、<code>here</code>、<code>distance</code> 和选读的 <code>stats</code>。<code>NpcItem</code> 含 <code>card</code>、<code>snapshot</code>、<code>equipped</code>；装备结果 <code>EquipmentResult</code> 含 <code>equipped</code>。</p>
+<p><code>Duties.list()</code> 列出职责或关联，<code>Duties.set(name, enabled)</code> 修改一项，也可用条目上的 <code>setEnabled(enabled)</code>。卡牌通过原生方法添加或移除职责及标签关联。NPC 的 <code>npc.duties</code> 通过 <code>InGameNPC.SetDutyActive</code> 启停职责，遵守游戏对可启用和固定启用的限制。</p>
+<p><a id="zh-type-interaction-preview"></a></p>
+<h3 id="zh-api-h2-5-h3-7">InteractionPreview</h3>
+<p>返回调用时的 <code>kind</code>、<code>name</code>、<code>defaultName</code> 和 <code>reason</code>。<code>action</code> 表示识别出卡牌交互，<code>container</code> 表示放入容器，<code>none</code> 表示无匹配或条件不满足，<code>unknown</code> 表示当前拖拽或特殊目标需要游戏界面判定。预览不执行动作。实际执行会重新解析目标和条件。</p>
+<p><a id="zh-type-action"></a>
+<a id="zh-type-blueprint"></a>
+<a id="zh-type-liquid-transfer-result"></a></p>
+<h3 id="zh-api-h2-5-h3-8">Action、Blueprint 与 LiquidTransferResult</h3>
+<p><code>Action</code> 的 <code>name</code>、<code>defaultName</code>、<code>source</code> 用于识别动作，<code>available</code> 和 <code>reason</code> 用于判断能否执行。<code>Blueprint</code> 提供 <code>name</code> 和 <code>modelId</code>。<code>LiquidTransferResult.moved</code> 是实际转移的量。</p>
+<p><a id="zh-type-dialogue"></a>
+<a id="zh-type-dialogue-option"></a></p>
+<h3 id="zh-api-h2-5-h3-9">Dialogue 与 DialogueOption</h3>
+<p><code>Dialogue.title</code> 来自游戏当前激活的原生窗口 <code>GraphicsManager.DialogPopupWindow</code>（<code>DialogsPopup</code>）的 <code>CurrentTitle</code>。选项来自这一轮可点击的 <code>DialogAnswerButton</code>，其 <code>label</code> 是按钮上的文字。</p>
+<p><a id="zh-type-choice"></a>
+<a id="zh-type-field"></a></p>
+<h3 id="zh-api-h2-5-h3-10">Choice 与 Field</h3>
+<p><code>Choice</code> 由字符串或数字 <code>id</code> 和显示用的 <code>label</code> 组成。<code>Field</code> 支持 <code>text</code>、<code>integer</code>、<code>boolean</code>、<code>select</code>。字段可设置 <code>label</code>、<code>required</code>、<code>default</code>，文本可设 <code>maxLength</code>，整数可设 <code>min</code>、<code>max</code>，单选用 <code>options</code> 提供选项。</p>
+</section></article>
+  <article class="content" lang="en" data-doc="modern"><section id="en-getting-started"><h1 id="getting-started-with-js-scripts">Getting Started with JS Scripts</h1>
+<h2 id="en-start-h2-1">1. Run your first script</h2>
+<p>Open the WikiMod script editor in the game. Click <code>+</code>, choose <strong>JS script</strong>, and enter <code>first-script</code> as the name. The editor saves it as <code>first-script.js</code>. Replace the entry function with the code below.</p>
+<pre><code class="language-js">export default function () {
+  console.log(&quot;My first script ran&quot;);
+}
+</code></pre>
+<p>Click <strong>Save</strong>, then <strong>Run</strong>. Expand <strong>Run logs</strong> at the bottom of the editor to see your message. Each run calls the file's default exported function. You can use <code>game</code>, <code>script</code>, and <code>console</code> directly.</p>
+<p>Scripts are saved directly under <code>BepInEx/config/WikiMod/Scripts/</code>. Use <strong>Open script folder</strong> to edit files in an external editor or add <code>.js</code> files. Open the script list to refresh it. Running a script also reads the latest files on disk. If both editors changed the same file, copy your unsaved edits before reopening it.</p>
+<h2 id="en-start-h2-2">2. Chop multiple trees from a single file</h2>
+<p>Have a stone axe with some durability left and a small oak tree available before running this example. The script attempts to chop up to two trees. Each pass searches again, picks the axe with the most durability, then looks for a tree. If either is missing, the script logs a warning and ends.</p>
+<pre><code class="language-js">export default function () {
+  const usage = game.enums.durabilities.en.Usage;
+
+  for (let completed = 0; completed &lt; 2; completed++) {
+    const axe = game.cards.query({ durabilities: [usage] })
+      .named(&quot;Axe_Stone&quot;)
+      .where(card =&gt; (card.durabilities.Usage ?? 0) &gt; 0)
+      .orderByDescending(card =&gt; card.durabilities.Usage)
+      .first();
+    const tree = game.cards.find(&quot;TreeSmallOak&quot;);
+    if (!axe || !tree) {
+      console.warn(&quot;No usable stone axe or small oak tree found&quot;);
+      return;
+    }
+
+    axe.interactWith(tree);
+    console.log(&quot;Completed interaction&quot;, completed + 1);
+  }
+}
+</code></pre>
+<p><code>.where()</code> and <code>.orderByDescending()</code> read snapshots taken by the query. <code>.first()</code> returns a card reference that can perform an interaction. The next pass starts after <code>interactWith()</code> completes. See <a href="#en-type-card-query">CardQuery</a> and <a href="#en-type-card">Card</a>.</p>
+<h2 id="en-start-h2-3">3. Reuse the axe selection function across JS files</h2>
+<p>Create the two <code>.js</code> files below in the same folder. Create and save <code>choose-axe.js</code> first. It uses <code>export</code> to make <code>findAxe()</code> available to other scripts.</p>
+<p><strong><code>choose-axe.js</code></strong></p>
+<pre><code class="language-js">export function findAxe() {
+  const usage = game.enums.durabilities.en.Usage;
+  return game.cards.query({ durabilities: [usage] })
+    .named(&quot;Axe_Stone&quot;)
+    .where(card =&gt; (card.durabilities.Usage ?? 0) &gt; 0)
+    .orderByDescending(card =&gt; card.durabilities.Usage)
+    .first();
+}
+</code></pre>
+<p>Then create and save <code>batch-chop.js</code>. It uses <code>import</code> to load <code>findAxe</code> from the same folder.</p>
+<p><strong><code>batch-chop.js</code></strong></p>
+<pre><code class="language-js">import { findAxe } from &quot;./choose-axe&quot;;
+
+export default function () {
+  for (let completed = 0; completed &lt; 2; completed++) {
+    const axe = findAxe();
+    const tree = game.cards.find(&quot;TreeSmallOak&quot;);
+    if (!axe || !tree) {
+      console.warn(&quot;No usable stone axe or small oak tree found&quot;);
+      return;
+    }
+
+    axe.interactWith(tree);
+    console.log(&quot;Completed interaction&quot;, completed + 1);
+  }
+}
+</code></pre>
+<p><code>./</code> starts the search in the folder containing <code>batch-chop.js</code>. You can leave <code>.js</code> off the import path. After saving both files, <strong>select <code>batch-chop.js</code> in the editor and click Run</strong>. Its default export is the entry point, and it calls the function from <code>choose-axe.js</code>. Use the same cards as in the single-file example and watch the log for chopping progress.</p>
+<h2 id="en-start-h2-4">4. Stop a script and check the log</h2>
+<p>Click <code>■</code> in the editor toolbar to stop a running script. Completed game actions stay in effect. To try stopping a script, run the example below and click <code>■</code> before the wait ends. The log should show the first message followed by the stopped status.</p>
+<pre><code class="language-js">export default function () {
+  console.log(&quot;Waiting&quot;);
+  game.wait.seconds(30);
+  console.log(&quot;Finished waiting&quot;);
+}
+</code></pre>
+<h2 id="en-start-h2-5">5. Use a parameter form to choose a card</h2>
+<p>Replace your script with the complete example below. Click <strong>Run</strong> to open a form in the game. Choose <strong>Stone Axe</strong> or <strong>Small Oak Tree</strong>, then click <strong>Run script</strong>. The log shows the card if found, or tells you it could not be found in the current search scope. This example only reads game state.</p>
+<pre><code class="language-js">export const command = {
+  title: &quot;Find a card&quot;,
+  prompt: &quot;always&quot;,
+  params: {
+    target: {
+      type: &quot;select&quot;,
+      label: &quot;Target card&quot;,
+      default: &quot;Axe_Stone&quot;,
+      options: [
+        { id: &quot;Axe_Stone&quot;, label: &quot;Stone Axe&quot; },
+        { id: &quot;TreeSmallOak&quot;, label: &quot;Small Oak Tree&quot; },
+      ],
+    },
+  },
+};
+
+export default function ({ target = &quot;Axe_Stone&quot; }) {
+  const card = game.cards.find(target);
+  if (!card) {
+    console.warn(&quot;Card not found&quot;, target);
+    return;
+  }
+  console.log(&quot;Found card&quot;, card);
+}
+</code></pre>
+<p>The <code>target</code> key in <code>params</code> matches the argument in the entry function. The dropdown shows each <code>label</code>, and the script receives the selected <code>id</code>. Forms also support text, integers, and switches. See <a href="#en-type-field">Field</a> and <a href="#en-type-card">Card</a>.</p>
+<p>For more details, see the <a href="#en-api-reference">JS API reference</a>.</p>
+</section>
+<section><p><a id="en-api-reference"></a></p>
+<h1 id="js-script-api-reference">JS Script API Reference</h1>
+<p>Use <code>export default function (args)</code> as the command entry point. Game calls run synchronously. A script continues after the action completes. The editor provides <code>game</code>, <code>script</code>, and <code>console</code> as globals.</p>
+<pre><code class="language-js">export default function () {
+  const axe = game.cards.find(&quot;Axe_Stone&quot;);
+  if (axe) console.log(axe.name, axe.usage);
+}
+</code></pre>
+<h2 id="en-api-h2-1">Game API</h2>
+<p>Instance and namespace equivalents share the same implementation.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Purpose and result</th>
+<th>Equivalent call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game.cards.query(options?)</code></td>
+<td>Create a <a href="#en-type-card-query">CardQuery</a>. Specify <code>stats</code> and <code>durabilities</code> to include values in query snapshots</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.cards.find(name)</code></td>
+<td>Find a <a href="#en-type-card">Card</a> by base name, active alias, or definition ID. Returns <code>null</code> when absent</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.cards.getCurrentExplorableCard()</code></td>
+<td>Get the current scene's explorable <a href="#en-type-card">Card</a>. Returns <code>null</code> if the scene has no explorable card</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.cards.require(name)</code></td>
+<td>Require a <a href="#en-type-card">Card</a>. Throws <code>CARD_NOT_FOUND</code> when absent</td>
+<td></td>
+</tr>
+<tr>
+<td><code>card.read()</code></td>
+<td>Read a <a href="#en-type-card-snapshot">CardSnapshot</a></td>
+<td><code>game.cards.read(card)</code></td>
+</tr>
+<tr>
+<td><code>card.getContents()</code></td>
+<td>Read the container's <a href="#en-type-card-contents">CardContents</a></td>
+<td><code>game.cards.getContents(card)</code></td>
+</tr>
+<tr>
+<td><code>card.previewInteractionWith(target)</code></td>
+<td>Preview dragging this card onto the target. Returns an <a href="#en-type-interaction-preview">InteractionPreview</a></td>
+<td><code>game.cards.previewInteraction(card, target)</code></td>
+</tr>
+<tr>
+<td><code>card.interactWith(target)</code></td>
+<td>Perform a native card interaction and wait for it to finish</td>
+<td><code>game.cards.interact(card, target)</code></td>
+</tr>
+<tr>
+<td><code>card.getDurability(kindOrName)</code></td>
+<td>Read one live value by <a href="#en-type-durability-id">DurabilityId</a>, common Chinese name, or the card's displayed label. Returns <code>null</code> for unsupported values. Use an ID to resolve ambiguous names</td>
+<td><code>game.cards.getDurability(card, kindOrName)</code></td>
+</tr>
+<tr>
+<td><code>card.getDurabilityRange(kind)</code></td>
+<td>Read a <a href="#en-type-value-range">ValueRange</a> for a <a href="#en-type-durability-id">DurabilityId</a></td>
+<td><code>game.cards.getDurabilityRange(card, kind)</code></td>
+</tr>
+<tr>
+<td><code>card.listDurabilities()</code></td>
+<td>List the <a href="#en-type-durability-entry">DurabilityEntry</a> values this card has</td>
+<td><code>game.cards.listDurabilities(card)</code></td>
+</tr>
+<tr>
+<td><code>card.listActions()</code></td>
+<td>List the card's <a href="#en-type-action">Action</a> entries, including unavailable ones</td>
+<td><code>game.actions.list(card)</code></td>
+</tr>
+<tr>
+<td><code>card.findAction(name)</code></td>
+<td>Find a card action by its localized or default name. Prefers an available match and returns <code>null</code> when absent</td>
+<td><code>game.actions.find(name, card)</code></td>
+</tr>
+<tr>
+<td><code>card.performAction(name)</code></td>
+<td>Look up an action by name on this card and return when it finishes</td>
+<td>If found, equivalent to <code>card.findAction(name)</code> followed by <code>action.perform()</code></td>
+</tr>
+<tr>
+<td><code>card.inspect()</code></td>
+<td>Open the game's card inspection panel</td>
+<td><code>game.ui.inspect(card)</code></td>
+</tr>
+<tr>
+<td><code>card.transferTo(target)</code></td>
+<td>Move liquid to another container and return a <a href="#en-type-liquid-transfer-result">LiquidTransferResult</a></td>
+<td><code>game.liquids.transfer(card, target)</code></td>
+</tr>
+<tr>
+<td><code>game.actions.list()</code></td>
+<td>List standalone time and scene actions</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.actions.find(name)</code></td>
+<td>Find a standalone action by name. Returns <code>null</code> when absent</td>
+<td></td>
+</tr>
+<tr>
+<td><code>action.perform()</code></td>
+<td>Execute the chosen <a href="#en-type-action">Action</a> and wait for native completion</td>
+<td><code>game.actions.perform(action)</code></td>
+</tr>
+<tr>
+<td><code>game.actions.perform(name)</code></td>
+<td>Find and execute a time option or an action on the current explorable card, such as <code>&quot;Rest&quot;</code> or <code>&quot;North&quot;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.blueprints.list()</code></td>
+<td>List available <a href="#en-type-blueprint">Blueprint</a> entries</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.blueprints.find(name)</code></td>
+<td>Find an unlocked blueprint, or return <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>blueprint.place(count?)</code></td>
+<td>Place blueprints and return the newly placed cards</td>
+<td><code>game.blueprints.place(blueprintOrName, count?)</code></td>
+</tr>
+<tr>
+<td><code>blueprint.build()</code></td>
+<td>Run the native building process</td>
+<td><code>game.blueprints.build(blueprintOrName)</code></td>
+</tr>
+<tr>
+<td><code>game.liquids.merge(cards)</code></td>
+<td>Consolidate liquids by definition and return <code>{ transfers, moved }</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.stats.find(name)</code></td>
+<td>Find a player <a href="#en-type-stat">Stat</a> reference, or return <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.stats.getValue(name)</code></td>
+<td>Read the player's current stat value, or return <code>null</code></td>
+<td>With a reference, use <code>stat.value</code></td>
+</tr>
+<tr>
+<td><code>game.npcs.query(options?)</code></td>
+<td>Create an <a href="#en-type-npc-query">NpcQuery</a>. Set <code>scope</code> to <code>current</code> or <code>global</code> and use <code>stats</code> to select snapshot fields</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.npcs.find(name, options?)</code></td>
+<td>Find an <a href="#en-type-npc">Npc</a>, or return <code>null</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>npc.read()</code></td>
+<td>Read an <a href="#en-type-npc-snapshot">NpcSnapshot</a></td>
+<td><code>game.npcs.read(npc)</code></td>
+</tr>
+<tr>
+<td><code>npc.getStatValue(name)</code></td>
+<td>Read the current value of an NPC stat</td>
+<td><code>game.npcs.getStatValue(npc, name)</code></td>
+</tr>
+<tr>
+<td><code>npc.getStatRange(name)</code></td>
+<td>Read a <a href="#en-type-value-range">ValueRange</a> for an NPC stat</td>
+<td><code>game.npcs.getStatRange(npc, name)</code></td>
+</tr>
+<tr>
+<td><code>npc.getStatRef(name)</code></td>
+<td>Create a live <a href="#en-type-stat">Stat</a> reference</td>
+<td></td>
+</tr>
+<tr>
+<td><code>npc.listInventory()</code></td>
+<td>List the NPC's <a href="#en-type-npc-item">NpcItem</a> entries</td>
+<td><code>game.npcs.listInventory(npc)</code></td>
+</tr>
+<tr>
+<td><code>npc.moveToInventory(card)</code></td>
+<td>Move a card into the NPC's inventory</td>
+<td><code>game.npcs.moveToInventory(npc, card)</code></td>
+</tr>
+<tr>
+<td><code>npc.take(item)</code></td>
+<td>Retrieve the specified inventory item and return its card reference</td>
+<td><code>game.npcs.take(npc, item)</code>, <code>item.take()</code></td>
+</tr>
+<tr>
+<td><code>npc.equip(card)</code></td>
+<td>Give the card to the NPC for the game to evaluate and return an <a href="#en-type-equipment-result">EquipmentResult</a></td>
+<td><code>game.npcs.equip(npc, card)</code></td>
+</tr>
+<tr>
+<td><code>npc.unequip(item)</code></td>
+<td>Run the native unequip operation and return an <a href="#en-type-equipment-result">EquipmentResult</a></td>
+<td><code>game.npcs.unequip(npc, item)</code>, <code>item.unequip()</code></td>
+</tr>
+<tr>
+<td><code>game.dialogue.getCurrent()</code></td>
+<td>Read the active <a href="#en-type-dialogue">Dialogue</a> and its clickable answers for this turn. Returns <code>null</code> when closed</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dialogue.waitForAnswer()</code></td>
+<td>Wait for the player's <a href="#en-type-dialogue-option">DialogueOption</a>. Returns <code>null</code> if the dialogue closes or advances first</td>
+<td><code>game.dialogue.waitForAnswer(dialogue)</code></td>
+</tr>
+<tr>
+<td><code>option.choose()</code></td>
+<td>Click the native answer. A previous turn's option is stale</td>
+<td><code>game.dialogue.choose(option)</code></td>
+</tr>
+<tr>
+<td><code>game.wait.seconds(seconds)</code></td>
+<td>Wait using Unity's scaled time</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.wait.frames(count)</code></td>
+<td>Wait for the given number of frames</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.wait.until(predicate, options?)</code></td>
+<td>Wait for a synchronous predicate to return <code>true</code>. Returns <code>false</code> after <code>timeoutSeconds</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.wait.idle(options?)</code></td>
+<td>Wait for the game to become idle. Returns <code>false</code> on timeout</td>
+<td></td>
+</tr>
+<tr>
+<td><code>game.ui.click(text)</code></td>
+<td>Click a game button by its displayed text</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>You can run a named action directly on the current explorable card. Optional chaining skips the call if the scene has no explorable card. After moving, get the current explorable card again before running another action.</p>
+<pre><code class="language-js">game.cards.getCurrentExplorableCard()?.performAction(&quot;North&quot;);
+</code></pre>
+<p><code>performAction()</code> throws <code>ACTION_NOT_FOUND</code> when there is no match, <code>ACTION_UNAVAILABLE</code> with the reason when the action's conditions are unmet, or <code>STALE_CARD</code> when the card reference has expired. For optional actions, use <code>findAction()</code> and inspect <code>available</code> before deciding whether to run the action.</p>
+<p><code>listActions()</code> is for actions on one card. To see what dragging an axe onto a tree would do, call <code>axe.previewInteractionWith(tree)</code>. If <code>kind</code> is <code>&quot;action&quot;</code> and the name matches the intended action, you can then call <code>axe.interactWith(tree)</code>.</p>
+<h2 id="en-api-h2-2">Enums and definition catalogs</h2>
+<ul>
+<li><code>game.enums.cards.zh</code>, <code>.en</code>, and <code>.id</code> list card names, conditional aliases, and definition IDs.</li>
+<li><code>game.enums.stats.zh</code>, <code>.en</code>, and <code>.id</code> list player stat names and definition IDs.</li>
+<li><code>game.enums.durabilities.zh</code> and <code>.en</code> contain fixed durability keys.</li>
+<li><code>game.enums.locations.zh</code> and <code>.en</code> contain the <a href="#en-type-card-location">CardLocation</a> keys.</li>
+</ul>
+<p><code>import { CardId, StatId, Durability } from &quot;@wikimod/game&quot;</code> provides the same card, stat, and durability values.</p>
+<h2 id="en-api-h2-3">Prompts, logging, and command settings</h2>
+<table>
+<thead>
+<tr>
+<th>Call or field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script.ui.form(options)</code></td>
+<td>Show a form defined by <a href="#en-type-field">Field</a> values. Returns an object keyed by field name, or <code>null</code> when dismissed</td>
+</tr>
+<tr>
+<td><code>script.ui.prompt(options)</code></td>
+<td>Ask for text and return the answer or <code>null</code></td>
+</tr>
+<tr>
+<td><code>script.ui.choose(options)</code></td>
+<td>Ask the player to pick a <a href="#en-type-choice">Choice</a> and return its ID or <code>null</code></td>
+</tr>
+<tr>
+<td><code>script.ui.confirm(options)</code></td>
+<td>Return <code>true</code> for confirm, <code>false</code> for decline, or <code>null</code> when dismissed</td>
+</tr>
+<tr>
+<td><code>script.ui.alert(message)</code></td>
+<td>Show a message and wait for it to close. See also <code>game.ui.alert(message)</code></td>
+</tr>
+<tr>
+<td><code>script.ui.toast(message)</code></td>
+<td>Show a short notification. See also <code>game.ui.toast(message)</code></td>
+</tr>
+<tr>
+<td><code>console.log(...values)</code>, <code>console.info(...values)</code></td>
+<td>Write an info log. Equivalent to <code>script.log.info(...values)</code></td>
+</tr>
+<tr>
+<td><code>console.warn(...values)</code>, <code>console.error(...values)</code></td>
+<td>Write a warning or error. Equivalent to <code>script.log.warn</code> and <code>script.log.error</code>, respectively</td>
+</tr>
+<tr>
+<td><code>command.id</code>, <code>command.title</code></td>
+<td>Set a stable command ID and a display title</td>
+</tr>
+<tr>
+<td><code>command.hotkey</code>, <code>command.showResult</code></td>
+<td>Set a shortcut and control the result popup</td>
+</tr>
+<tr>
+<td><code>command.params</code>, <code>command.prompt</code></td>
+<td>Define entry arguments using <a href="#en-type-field">Field</a>. When fields exist, <code>prompt: &quot;always&quot;</code> opens the form before execution</td>
+</tr>
+</tbody>
+</table>
+<p><code>game.log</code> also points to <code>script.log</code>. Logging a card displays its available durability fields, such as <code>usage</code> and <code>liquidAmount</code>. Logging a stat displays its value and limits. The same reference is read once per log message.</p>
+<h2 id="en-api-h2-4">Debug operations</h2>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game.debug.spawn(id)</code></td>
+<td>Create a card by definition ID and return its <a href="#en-type-card">Card</a> reference</td>
+</tr>
+<tr>
+<td><code>game.debug.delete(card)</code></td>
+<td>Delete the specified card instance. Empty any solid contents before deleting a container</td>
+</tr>
+<tr>
+<td><code>game.debug.setStat(name, value)</code></td>
+<td>Modify a player stat and return the value applied by the game</td>
+</tr>
+<tr>
+<td><code>game.debug.addLiquid(container, liquidId, amount)</code></td>
+<td>Add the specified liquid and return the amount added. A full container returns <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>On stop or failure, the runner attempts to clean up the cards spawned by this run after the in-flight native action finishes.</p>
+<h2 id="en-api-h2-5">Type index</h2>
+<p><a id="en-type-card"></a></p>
+<h3 id="en-api-h2-5-h3-1">Card</h3>
+<p><code>id</code> identifies the definition. <code>instanceId</code> identifies the particular card within the run. <code>name</code> is the label captured when the reference was created. Live properties include <code>location</code>, <code>container</code>, <code>spoilage</code>, <code>usage</code>, <code>fuel</code>, <code>progress</code>, and <code>special1</code> through <code>special4</code>. <code>liquid</code> returns the contained liquid as <code>Card | null</code>, and <code>liquidAmount</code> reads its amount. Operations on an expired card can throw <code>STALE_CARD</code>.</p>
+<p><code>card.dutyAssignments</code> exposes the native duty and duty-tag associations from the card's inspection panel. See <a href="#en-type-duties">Duties</a>.</p>
+<p><a id="en-type-card-snapshot"></a>
+<a id="en-type-card-contents"></a></p>
+<h3 id="en-api-h2-5-h3-2">CardSnapshot and CardContents</h3>
+<p><code>CardSnapshot</code> contains identity, location, and requested properties at the time of the read. <code>CardContents.items</code> contains the direct <a href="#en-type-card">Card</a> references in slot order. <code>CardContents.liquid</code> summarizes the liquid's <code>name</code>, <code>modelId</code>, <code>amount</code>, and <code>capacity</code>, or is <code>null</code> when empty.</p>
+<p><a id="en-type-card-query"></a>
+<a id="en-type-npc-query"></a></p>
+<h3 id="en-api-h2-5-h3-3">CardQuery and NpcQuery</h3>
+<p>Both queries support <code>named(name)</code> for name matching, <code>where(predicate)</code> for custom filters, <code>orderBy(selector)</code> and <code>orderByDescending(selector)</code> for sorting, <code>skip(count)</code> for skipping rows, and <code>take(count)</code> for limiting rows. Use <code>first()</code>, <code>any()</code>, <code>count()</code>, and <code>toArray()</code> to get the first match, test existence, count matches, and get all matches.</p>
+<p>Card queries also support <code>withTag(tag)</code>, <code>inLocation(location)</code>, and <code>containing(name)</code>. Query callbacks receive snapshots.</p>
+<p><a id="en-type-card-location"></a>
+<a id="en-type-durability-id"></a>
+<a id="en-type-durability-entry"></a></p>
+<h3 id="en-api-h2-5-h3-4">Location and durability types</h3>
+<p><code>CardLocation</code> covers <code>hand</code>, <code>equipped</code>, <code>location</code>, <code>base</code>, and <code>container</code>. <code>DurabilityId</code> covers <code>Spoilage</code>, <code>Usage</code>, <code>Fuel</code>, <code>Progress</code>, <code>Special1</code> through <code>Special4</code>, and <code>Liquid</code>.</p>
+<p><code>listDurabilities()</code> lists the durability entries the card has at the time of the call. Each <code>DurabilityEntry</code> has an <code>id</code>, a <code>name</code>, and live, read-only <code>value</code>, <code>min</code>, and <code>max</code> properties. Accessing a retained entry still reads current game values. <code>entry.getRange()</code> reads all three together. Unavailable values are <code>null</code>.</p>
+<p><a id="en-type-stat"></a>
+<a id="en-type-value-range"></a></p>
+<h3 id="en-api-h2-5-h3-5">Stat and ValueRange</h3>
+<p><code>Stat</code> provides <code>id</code>, <code>name</code>, and live properties <code>value</code>, <code>min</code>, and <code>max</code>. <code>stat.getRange()</code> returns all three from one read. Unavailable values are <code>null</code>.</p>
+<p><a id="en-type-npc"></a>
+<a id="en-type-npc-snapshot"></a>
+<a id="en-type-npc-item"></a>
+<a id="en-type-equipment-result"></a>
+<a id="en-type-duties"></a></p>
+<h3 id="en-api-h2-5-h3-6">Npc, inventory, and duties</h3>
+<p><code>NpcSnapshot</code> includes <code>allied</code>, <code>canTrade</code>, <code>here</code>, <code>distance</code>, and requested <code>stats</code>. An <code>NpcItem</code> contains <code>card</code>, <code>snapshot</code>, and <code>equipped</code>. An <code>EquipmentResult</code> contains <code>equipped</code>.</p>
+<p><code>Duties.list()</code> lists duties or assignments. <code>Duties.set(name, enabled)</code> changes an entry, also available as <code>entry.setEnabled(enabled)</code>. Cards add or remove native duty and tag associations. <code>npc.duties</code> uses the game's <code>InGameNPC.SetDutyActive</code> and respects activation restrictions.</p>
+<p><a id="en-type-interaction-preview"></a></p>
+<h3 id="en-api-h2-5-h3-7">InteractionPreview</h3>
+<p>Returns <code>kind</code>, <code>name</code>, <code>defaultName</code>, and <code>reason</code> at the time of the call. <code>action</code> means a card interaction was found, <code>container</code> means insertion, <code>none</code> means no match or a blocked action, and <code>unknown</code> means active dragging or a special target requires the game UI. The preview does not perform an action. Execution resolves the target and conditions again.</p>
+<p><a id="en-type-action"></a>
+<a id="en-type-blueprint"></a>
+<a id="en-type-liquid-transfer-result"></a></p>
+<h3 id="en-api-h2-5-h3-8">Action, Blueprint, and LiquidTransferResult</h3>
+<p><code>Action</code> provides <code>name</code>, <code>defaultName</code>, <code>source</code>, <code>available</code>, and <code>reason</code>. <code>Blueprint</code> provides <code>name</code> and <code>modelId</code>. <code>LiquidTransferResult.moved</code> reports the transferred amount.</p>
+<p><a id="en-type-dialogue"></a>
+<a id="en-type-dialogue-option"></a></p>
+<h3 id="en-api-h2-5-h3-9">Dialogue and DialogueOption</h3>
+<p><code>Dialogue.title</code> comes from <code>CurrentTitle</code> in the active native <code>GraphicsManager.DialogPopupWindow</code> (<code>DialogsPopup</code>). <code>Dialogue.options</code> comes from clickable <code>DialogAnswerButton</code> instances for the current turn. An option's <code>label</code> is the displayed button text.</p>
+<p><a id="en-type-choice"></a>
+<a id="en-type-field"></a></p>
+<h3 id="en-api-h2-5-h3-10">Choice and Field</h3>
+<p>A <code>Choice</code> has a string or numeric <code>id</code> and a displayed <code>label</code>. A <code>Field</code> supports <code>text</code>, <code>integer</code>, <code>boolean</code>, and <code>select</code>. Fields can specify <code>label</code>, <code>required</code>, and <code>default</code>. Text fields support <code>maxLength</code>, integer fields support <code>min</code> and <code>max</code>, and select fields use <code>options</code>.</p>
+</section></article>
+  <article class="content" lang="zh" data-doc="legacy"><h1 id="wikimod.wks">WikiMod 旧脚本指南（.wks）</h1>
+<blockquote>
+<p><code>.wks</code> 已停止维护。兼容期内仍可编辑和运行已有脚本，并使用原有快捷键。新脚本请使用 JS。<a href="#zh-api-reference">JS API 参考</a></p>
+</blockquote>
 <h2 id="zh-h2-1">1. 快速入门</h2>
 <p>打开万能修改器，找到「脚本工具」页面。你会看到左边是脚本列表，右边是编辑区。</p>
 <p>试试写下你的第一个脚本：</p>
@@ -422,7 +1512,7 @@ do Rest
 <p>直接写动作名时，系统会依次在以下位置查找匹配的动作：</p>
 <ol>
 <li>时间选项（TimeOptions）中的动作（如&quot;休息&quot;、&quot;睡觉&quot;等）</li>
-<li>当前场景中卡牌的动作（如当前地点卡的&quot;北方&quot;、&quot;南方&quot;等移动动作）</li>
+<li>当前场景中卡牌的动作（如当前探索卡的&quot;北方&quot;、&quot;南方&quot;等移动动作）</li>
 </ol>
 <p>这是一种语法糖——如果动作名在当前环境中是唯一的，无需指定卡牌名即可执行。</p>
 <h4 id="section-12">等待</h4>
@@ -581,6 +1671,32 @@ liquid_merge 容器[has:水]
 <p>格式：<code>liquid_merge 选择器</code></p>
 <p>将匹配到的液体容器中的同类液体集中到尽量少的容器中（优先填满）。不同种类的液体会自动分组，各自集中，不会混合。</p>
 <p>使用游戏原生的液体转移机制，因此会遵守容器的最低保留量等游戏规则。匹配到的含液体容器少于 2 个时不执行。</p>
+<h4 id="npc-npc">NPC 操作：npc</h4>
+<p>NPC 不是卡牌，用 <code>npc</code> 指令族操作；名称按运行时显示名（含玩家改名）→ 英文名 → 资源名解析。</p>
+<pre><code>npc 艾拉 give 肉干 2        # 交给 NPC 物品（游戏会自动决定是否装备）
+npc 艾拉 take 木斧          # 从 NPC 库存取回物品
+npc 艾拉 equip 皮甲         # 走与 give 相同的交付流程，由游戏自动装备
+npc 艾拉 unequip 皮甲       # 卸下装备
+npc 艾拉 duty 砍树 on       # 手动启用/停用 NPC 职责（仅 ActivateManually 模式）
+</code></pre>
+<p>格式：<code>npc NPC名[选择器] 动作 参数</code></p>
+<p><code>give/equip</code> 可带数量。NPC 操作默认只对当前环境的 NPC 生效；<code>[global]</code> 仅用于定位，跨环境仍不能交付/取回。</p>
+<p>查询与条件：</p>
+<pre><code>npc_exists(艾拉)
+npc_count(艾拉) &gt;= 2
+npc(艾拉).好感 &gt; 50
+npc(艾拉).allied
+npc(艾拉).can_trade
+npc(艾拉).here
+{npc(艾拉).好感}
+</code></pre>
+<p><code>npc(艾拉).属性</code> 支持 NPC 的任意属性（按属性显示名），另有 <code>allied</code>（同盟）、<code>can_trade</code>（可交易）、<code>here</code>（在当前环境）、<code>distance</code>（与玩家距离）四个标记。选择器支持 <code>艾拉[0]</code>、<code>艾拉[max:好感]</code>、<code>艾拉[global]</code>。</p>
+<h4 id="duty-unduty">卡牌职责：duty / unduty</h4>
+<pre><code>duty 皮甲 战斗        # 让同盟 NPC 执行「战斗」职责时可用这张卡
+unduty 皮甲 战斗
+duty 皮甲 战斗类      # 也接受职责标签名
+</code></pre>
+<p>等价于卡牌检查面板里的职责勾选，把卡牌与某个 NPC 职责（或职责标签）关联起来。</p>
 <h4 id="section-23">模板表达式</h4>
 <p><code>toast</code> 和 <code>alert</code> 的消息内容支持用 <code>{表达式}</code> 嵌入游戏数据，运行时自动替换为实际值：</p>
 <pre><code>toast 石斧耐久：{石斧.耐久}
@@ -974,6 +2090,9 @@ repeat 10 {
 <li><code>toast 消息</code> — 显示浮动提示（如 <code>toast 采集完成</code>）</li>
 <li><code>alert 消息</code> — 弹窗等待确认（如 <code>alert 请确认</code>）</li>
 <li><code>liquid_merge 选择器</code> — 集中液体（如 <code>liquid_merge 水壶[in:手中]</code>）</li>
+<li><code>npc NPC 动作 ...</code> — NPC 操作（如 <code>npc 艾拉 give 肉干 2</code>、<code>npc 艾拉 duty 砍树 on</code>）</li>
+<li><code>duty 卡牌 职责</code> / <code>unduty 卡牌 职责</code> — 卡牌绑定/解除 NPC 职责</li>
+<li><code>npc_exists(NPC)</code> / <code>npc_count(NPC)</code> / <code>npc(NPC).属性</code> — NPC 查询与条件</li>
 <li><code>@error stop/continue</code> — 错误策略</li>
 <li><code>@hotkey 键名</code> — 绑定快捷键（如 <code>@hotkey F5</code>）</li>
 <li><code>@silent</code> — 静默执行</li>
@@ -1035,7 +2154,10 @@ repeat 10 {
 <li><strong><code>@hotkey</code> 一键触发</strong>：常用脚本绑定一个快捷键，随时按一下就能执行。</li>
 </ul>
 </article>
-  <article class="content" lang="en"><h1 id="wikimod-script-system-guide">WikiMod Script System Guide</h1>
+  <article class="content" lang="en" data-doc="legacy"><h1 id="wikimod-legacy-script-guide.wks">WikiMod Legacy Script Guide (.wks)</h1>
+<blockquote>
+<p>The <code>.wks</code> format is no longer maintained. Existing scripts remain editable and runnable during the compatibility period, including through their hotkeys. Use JS or TS for new scripts. <a href="#en-api-reference">JS API reference</a></p>
+</blockquote>
 <h2 id="en-h2-1">1. Quick Start</h2>
 <p>Open the Anything Tool and find the &quot;Script Tool&quot; page. You'll see the script list on the left and the editor on the right.</p>
 <p>Try writing your first script:</p>
@@ -1109,7 +2231,7 @@ do Rest
 <p>When you write a bare action name, the system searches in this order:</p>
 <ol>
 <li>Time options (e.g. &quot;Rest&quot;, &quot;Sleep&quot;)</li>
-<li>Actions on cards in the current scene (e.g. directional movement on the location card like &quot;North&quot;, &quot;South&quot;)</li>
+<li>Actions on cards in the current scene (e.g. directional movement on the explorable card like &quot;North&quot;, &quot;South&quot;)</li>
 </ol>
 <p>This is syntactic sugar — when the action name is unique in the current environment, you don't need to specify a card.</p>
 <h4 id="wait">Wait</h4>
@@ -1267,6 +2389,32 @@ liquid_merge Container[has:Water]
 </code></pre>
 <p>Format: <code>liquid_merge Selector</code></p>
 <p>Consolidates liquids across matching containers so that fewer containers hold all the liquid (fills up the fullest first). Different liquid types are grouped separately — never mixed.</p>
+<h4 id="npc-actions-npc">NPC Actions: npc</h4>
+<p>NPCs are not cards — use the <code>npc</code> command family. Names resolve by runtime display name (including player renames) → English name → asset name.</p>
+<pre><code>npc Aila give Jerky 2        # hand items to the NPC (the game decides whether to equip)
+npc Aila take Axe            # take an item back from the NPC
+npc Aila equip LeatherArmor  # same pipeline as give; the game auto-equips
+npc Aila unequip LeatherArmor
+npc Aila duty ChopWood on    # toggle a manual NPC duty (ActivateManually only)
+</code></pre>
+<p>Format: <code>npc &lt;name&gt;[selector] &lt;verb&gt; &lt;args&gt;</code></p>
+<p><code>give</code>/<code>equip</code> accept a count. NPC actions default to NPCs in the current environment; <code>[global]</code> only helps locate them — cross-environment hand-over is still rejected.</p>
+<p>Query and conditions:</p>
+<pre><code>npc_exists(Aila)
+npc_count(Aila) &gt;= 2
+npc(Aila).Affection &gt; 50
+npc(Aila).allied
+npc(Aila).can_trade
+npc(Aila).here
+{npc(Aila).Affection}
+</code></pre>
+<p><code>npc(name).&lt;prop&gt;</code> accepts any NPC stat by display name, plus the flags <code>allied</code>, <code>can_trade</code>, <code>here</code>, <code>distance</code>. Selectors: <code>Aila[0]</code>, <code>Aila[max:Affection]</code>, <code>Aila[global]</code>.</p>
+<h4 id="card-duties-duty-unduty">Card Duties: duty / unduty</h4>
+<pre><code>duty LeatherArmor Combat     # mark a card as usable by the Combat duty
+unduty LeatherArmor Combat
+duty LeatherArmor CombatTag  # duty tag names are accepted too
+</code></pre>
+<p>Equivalent to ticking a duty in the card inspection panel: associates the card with an NPC duty (or duty tag).</p>
 <p>Uses the native liquid transfer mechanism, so game rules like minimum retention per container are respected. Does nothing if fewer than 2 containers with liquid match.</p>
 <h4 id="template-expressions">Template Expressions</h4>
 <p>Both <code>toast</code> and <code>alert</code> support <code>{expression}</code> placeholders that are replaced with live game data at runtime:</p>
@@ -1661,6 +2809,9 @@ repeat 10 {
 <li><code>toast Message</code> — show a floating toast (e.g. <code>toast Done</code>)</li>
 <li><code>alert Message</code> — show a modal alert (e.g. <code>alert Please confirm</code>)</li>
 <li><code>liquid_merge Selector</code> — consolidate liquids (e.g. <code>liquid_merge Waterskin[in:hand]</code>)</li>
+<li><code>npc &lt;NPC&gt; &lt;verb&gt; ...</code> — NPC actions (e.g. <code>npc Aila give Jerky 2</code>, <code>npc Aila duty ChopWood on</code>)</li>
+<li><code>duty &lt;card&gt; &lt;duty&gt;</code> / <code>unduty &lt;card&gt; &lt;duty&gt;</code> — bind/unbind a card to an NPC duty</li>
+<li><code>npc_exists(NPC)</code> / <code>npc_count(NPC)</code> / <code>npc(NPC).prop</code> — NPC queries and conditions</li>
 <li><code>@error stop/continue</code> — error policy</li>
 <li><code>@hotkey KeyName</code> — bind a hotkey (e.g. <code>@hotkey F5</code>)</li>
 <li><code>@silent</code> — silent execution</li>
@@ -1726,6 +2877,7 @@ repeat 10 {
 <script>
 (function () {
   var STORAGE_LANG = "wikimod_scriptguide_lang";
+  var editionSelect = document.getElementById("edition-select");
 
   function safeGet(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -1734,7 +2886,7 @@ repeat 10 {
     try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  // URL 参数（优先级最高）
+  // 无锚点时沿用原来的语言选择顺序。
   var urlParams = new URLSearchParams(window.location.search);
   var urlLang = urlParams.get("lang");
 
@@ -1749,16 +2901,49 @@ repeat 10 {
     var browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
     initialLang = browserLang.indexOf("zh") === 0 ? "zh" : "en";
   }
-  document.body.setAttribute("data-lang", initialLang);
-  document.documentElement.lang = initialLang === "zh" ? "zh-CN" : "en";
+  function showDocument(lang, edition) {
+    var chinese = lang === "zh";
+    document.body.setAttribute("data-lang", lang);
+    document.body.setAttribute("data-edition", edition);
+    document.documentElement.lang = chinese ? "zh-CN" : "en";
+    editionSelect.value = edition;
+    editionSelect.setAttribute("aria-label", chinese ? "脚本版本" : "Script version");
+    editionSelect.options[1].textContent = chinese ? "旧脚本（.wks）" : "Legacy (.wks)";
+  }
+
+  function showAnchor() {
+    var hash = window.location.hash;
+    var target = document.getElementById(hash.slice(1));
+    var article = target && target.closest("article[data-doc]");
+    if (!article) return false;
+    showDocument(article.lang, article.dataset.doc);
+    requestAnimationFrame(function () {
+      if (window.location.hash === hash) target.scrollIntoView({ behavior: "instant" });
+    });
+    return true;
+  }
+
+  function clearAnchor() {
+    if (window.location.hash) history.replaceState(null, "", window.location.href.split("#")[0]);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  if (!showAnchor()) showDocument(initialLang, "modern");
+  window.addEventListener("hashchange", showAnchor);
+
+  editionSelect.addEventListener("change", function () {
+    showDocument(document.body.dataset.lang, editionSelect.value);
+    clearAnchor();
+  });
 
   // 语言切换
   document.querySelectorAll(".lang-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var target = btn.getAttribute("data-target");
-      document.body.setAttribute("data-lang", target);
-      document.documentElement.lang = target === "zh" ? "zh-CN" : "en";
+      if (target === document.body.dataset.lang) return;
+      showDocument(target, editionSelect.value);
       safeSet(STORAGE_LANG, target);
+      clearAnchor();
     });
   });
 
@@ -1767,11 +2952,11 @@ repeat 10 {
     if (!("IntersectionObserver" in window)) return;
     document.querySelectorAll("article.content").forEach(function (article) {
       var lang = article.getAttribute("lang");
-      var sidebar = document.querySelector('aside.sidebar[lang="' + lang + '"]');
+      var edition = article.dataset.doc;
+      var sidebar = document.querySelector('aside.sidebar[lang="' + lang + '"][data-doc="' + edition + '"]');
       if (!sidebar) return;
-      var headings = article.querySelectorAll("h2, h3");
       var sidebarLinks = sidebar.querySelectorAll("a");
-      if (headings.length === 0 || sidebarLinks.length === 0) return;
+      if (sidebarLinks.length === 0) return;
 
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -1784,24 +2969,14 @@ repeat 10 {
         });
       }, { rootMargin: "-80px 0px -70% 0px" });
 
-      headings.forEach(function (h) { if (h.id) observer.observe(h); });
+      sidebarLinks.forEach(function (link) {
+        var target = document.getElementById(link.hash.slice(1));
+        if (target) observer.observe(target);
+      });
     });
   }
   setupSidebarHighlight();
 
-  // 平滑滚动（精确定位到顶栏下方）
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("aside.sidebar a");
-    if (!a) return;
-    var href = a.getAttribute("href");
-    if (!href || href.charAt(0) !== "#") return;
-    var el = document.getElementById(href.slice(1));
-    if (!el) return;
-    e.preventDefault();
-    var top = el.getBoundingClientRect().top + window.pageYOffset - 70;
-    window.scrollTo({ top: top, behavior: "smooth" });
-    history.replaceState(null, "", href);
-  });
 })();
 </script>
 

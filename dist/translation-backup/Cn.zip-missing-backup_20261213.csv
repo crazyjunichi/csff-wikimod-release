@@ -1,0 +1,377 @@
+ArrowBone_CardDescription,Could shoot it with a bow.,搭配弓使用。
+ArrowBone_CardName,Bone Arrow,骨制箭矢
+BeeSkep_UsageDurability.OnFull.ActionDescription,The Skep is swarming!
+BoneSplinters_CardDescription,"Can be used to craft hooks and needles or further crushed into bonemeal, which is useful as a fertilizer..",可以用来制作钩子和针，或进一步研磨成骨粉，用作肥料。
+BoneSplinters_CardInteractions[0].ActionName,Grind,研磨
+BoneSplinters_CardName,Bone Splinters,骨头碎片
+BoneSplinters_DismantleActions[0].ActionName,Craft Hook,制作钩
+BoneSplinters_DismantleActions[1].ActionName,Craft Needle,制作针
+Bp_ArrowBone_BpDutySetup.DutyName,Craft Bone Arrow
+Bp_ArrowBone_BpDutySetup.DutySummary,Crafting a bone arrow.
+Bp_ArrowBone_CardDescription,Well balanced arrows with bone arrowheads.,使用骨质箭头且重心平衡的箭。
+Bp_ArrowBone_CardName,Bone Arrows,骨箭
+Bp_ArrowBone_UnlockConditionsDesc,More Archery Needed,需要更高的箭术技能。
+Bp_Coop_CardName,Coop,笼子
+Bp_Fungicide_BpDutySetup.DutyName,Make Fungicide,制作除菌剂
+Bp_Fungicide_BpDutySetup.DutySummary,Making some fungicide.,制作一些除菌剂。
+Bp_Fungicide_CardName,Fungicide,除菌剂
+Bp_GreenwardPouch_CardName,Green Ward Pouch,绿法杖袋
+Bp_Insecticide_BpDutySetup.DutyName,Make Insecticide
+Bp_Insecticide_BpDutySetup.DutySummary,Making insecticide.
+Bp_Insecticide_CardName,insecticide,杀虫剂
+Bp_MushroomBed_CardDescription,A plot for growing mushrooms.,一片用来种植蘑菇的菌床。
+Bp_MushroomBed_CardName,Mushroom Bed,菌床
+Bp_MushroomBed_UnlockConditionsDesc,More Herbolalism Needed,需要更高的药草学技能
+Bp_PartridgeFeeder_CardDescription,A device to feed partridges with minimal work.,最省事的灰山鹑喂养装置。
+Bp_PartridgeFeeder_CardName,Partridge Feeder,灰山鹑喂食器
+Bp_PartridgeFeeder_UnlockConditionsDesc,Partridge Needed,需要灰山鹑
+Bp_Poridge_BpDutySetup.DutyName,Make Poridge
+Bp_Poridge_BpDutySetup.DutySummary,Making poridge.
+Bp_Poridge_CardName,Porridge,粥
+Bp_RusticStool_CardDescription,Increases comfort.,增加舒适度。
+Bp_RusticStool_CardName,Rustic Stool,简易凳子
+Bp_RusticStool_UnlockConditionsDesc,More Woodworking Needed,需要更高的木工技能
+Bp_Treenails_CardName,Treenails,木钉
+Bp_Treenails_UnlockConditionsDesc,More Woodworking Needed,需要更高的木工技能
+CoopEntrance_CardName,Coop,笼子
+CoopEntrance_DismantleActions[0].ActionName,Enter,进入
+CoopEntrance_DismantleActions[0].FadeMessage,Entering the coop...,正在进入笼子……
+CoopExit_CardName,Exit,离开
+CoopExit_DismantleActions[0].ActionName,Exit,离开
+CoopExit_DismantleActions[0].FadeMessage,Exiting the Coop...,正在离开笼子……
+Coop_CardInteractions[0].ActionName,Clean,打扫
+Coop_CardName,Coop,笼子
+Coop_Progress.CardStatName,Coop Stress,笼子压力
+Coop_SpecialDurability1.CardStatName,Roof Hole Counter,屋顶破洞计数
+Coop_SpecialDurability1.OnFull.ActionDescription,A part of the roof fell!,部分屋顶塌了！
+Coop_SpecialDurability2.CardStatName,Roof Collapse Counter,屋顶坍塌计数
+Coop_SpecialDurability2.OnFull.ActionDescription,The roof collapsed!,塌房啦！
+Coop_SpoilageTime.CardStatName,Filthiness,污秽
+Env_Coop_CardName,Coop,笼子
+FlatbowQQQ_DismantleActions[0].ActionName,Train,练习
+GreenwardPouch_CardDescription,<b>MUST BE EQUIPPED ON EQUIPMENT SLOT TO WORK</b>,<b>必须装备以生效</b>
+GreenwardPouch_CardName,Lucky Charm,幸运护符
+GreenwardPouch_DismantleActions[0].ActionName,Focus,凝神
+HearthAwakenedExtinguished_CardDescription,I should be able to light it with some lit tinder.,我应该能用火种把它点着。
+HearthAwakenedExtinguished_CardInteractions[0].ActionName,Feed Coconut,添入椰子壳
+HearthAwakenedExtinguished_CardInteractions[1].ActionName,Feed Firewood,添入柴火
+HearthAwakenedExtinguished_CardInteractions[2].ActionName,Feed Fuel,添入燃料
+HearthAwakenedExtinguished_CardInteractions[3].ActionName,Feed Fuel,添入燃料
+HearthAwakenedExtinguished_CardInteractions[4].ActionName,Feed Charcoal,添入木炭
+HearthAwakenedExtinguished_CardInteractions[5].ActionName,Feed Leaves,添入树叶
+HearthAwakenedExtinguished_CardInteractions[6].ActionName,Feed Embers,添入火炭
+HearthAwakenedExtinguished_CardInteractions[7].ActionName,Feed Husk,添入椰子皮
+HearthAwakenedExtinguished_CardInteractions[8].ActionName,Light Fire,点燃
+HearthAwakenedExtinguished_CardInteractions[9].ActionName,Place Alembic,放置蒸馏器
+HearthAwakenedExtinguished_CardName,Awakened Hearth,唤醒的火炉
+HearthAwakenedExtinguished_DismantleActions[0].ActionName,Take Charcoal and Ash,取出木炭和灰烬
+HearthAwakenedExtinguished_DismantleActions[0].RequiredReceivingDurabilities.FailMessage,Charcoal not ready yet.,木炭尚未完成。
+HearthAwakenedExtinguished_DismantleActions[1].ActionName,Dismantle,拆解
+HearthAwakenedExtinguished_Progress.CardStatName,Power,力量
+HearthAwakenedExtinguished_Progress.OnZero.ActionName,Death,消亡
+HearthAwakenedExtinguished_SpecialDurability1.CardStatName,Ash Amount,积灰量
+HearthAwakenedExtinguished_SpecialDurability2.CardStatName,Fragrance,香气
+HearthAwakenedExtinguished_SpecialDurability3.CardStatName,Progress,进程
+HearthAwakenedExtinguished_SpoilageTime.CardStatName,Attunement,共鸣
+HearthAwakenedExtinguished_SpoilageTime.OnZero.ActionName,Leave,离去
+HearthAwakened_CardDescription,Perfect for cooking food and warming yourself up.,非常适合用于烹饪和取暖。
+HearthAwakened_CardInteractions[0].ActionName,Feed Pine Firewood,添入松木柴
+HearthAwakened_CardInteractions[10].ActionName,Feed Husk,添入椰子皮
+HearthAwakened_CardInteractions[11].ActionName,Place Alembic,放置蒸馏器
+HearthAwakened_CardInteractions[1].ActionName,Feed Oak Firewood,添入橡木柴
+HearthAwakened_CardInteractions[2].ActionName,Feed Firewood,添入柴火
+HearthAwakened_CardInteractions[3].ActionName,Feed Fuel,添入燃料
+HearthAwakened_CardInteractions[4].ActionName,Feed Fuel,添入燃料
+HearthAwakened_CardInteractions[5].ActionName,Feed Charcoal,添入木炭
+HearthAwakened_CardInteractions[6].ActionName,Feed Snakegrass,添入蛇草
+HearthAwakened_CardInteractions[7].ActionName,Light Tinder,点燃火绒
+HearthAwakened_CardInteractions[8].ActionName,Feed Leaves,添入树叶
+HearthAwakened_CardInteractions[9].ActionName,Make Rustic Spear,制作简易长矛
+HearthAwakened_CardName,Awakened Hearth,燃烧的火炉
+HearthAwakened_CookingRecipes[0].ActionName,Charred Remains,烧焦物
+HearthAwakened_CookingRecipes[0].CustomCookingText,Burnt in {0},{0}后烧焦
+HearthAwakened_CookingRecipes[0].CustomNotification,{0} is burnt...,{0}烧焦了……
+HearthAwakened_CookingRecipes[1].ActionName,Cook,烹饪
+HearthAwakened_CookingRecipes[2].ActionName,Dry Fairyweed,干燥仙灵草
+HearthAwakened_CookingRecipes[2].CustomCookingText,Drying...,干燥中……
+HearthAwakened_CookingRecipes[3].ActionName,Dry Appleweed,干燥柰草
+HearthAwakened_CookingRecipes[3].CustomCookingText,Drying...,干燥中……
+HearthAwakened_CookingRecipes[4].ActionName,Clothes,衣物
+HearthAwakened_DismantleActions[0].ActionName,Take Embers,取出火炭
+HearthAwakened_DismantleActions[0].RequiredReceivingDurabilities.FailMessage,Charcoal not ready yet.,木炭尚未完成。
+HearthAwakened_DismantleActions[1].ActionName,Take Hearth Embers,取出火炉火炭
+HearthAwakened_DismantleActions[2].ActionName,Extinguish Fire,熄灭火焰
+HearthAwakened_DismantleActions[3].ActionName,Warm Up,取暖
+HearthAwakened_DismantleActions[4].ActionName,Gaze into Fire,凝视火焰
+HearthAwakened_DismantleActions[5].ActionName,Dismantle,拆解
+HearthAwakened_Progress.CardStatName,Power,力量
+HearthAwakened_Progress.OnZero.ActionName,Death,消亡
+HearthAwakened_SpecialDurability1.CardStatName,Ash Amount,积灰量
+HearthAwakened_SpecialDurability1.OnFull.ActionName,Generate Ash,产生灰分
+HearthAwakened_SpecialDurability2.CardStatName,Fragrance,香气
+HearthAwakened_SpecialDurability3.CardStatName,Progress,进程
+HearthAwakened_SpoilageTime.CardStatName,Attunement,共鸣
+HearthAwakened_SpoilageTime.OnZero.ActionName,Leave,离去
+IronSlagCrushed_Progress.CardStatName,Smelted,熔炼
+IronSlagCrushed_Progress.OnFull.ActionDescription,Iron smelted!,铁已熔炼完成！
+LQ_AlderTanningLiquor_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_BrownDyeQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_Fungicide_CardName,Fungicide,除菌剂
+LQ_Fungicide_FuelCapacity.CardStatName,Liquid Temperature,液体温度
+LQ_Fungicide_SpoilageTime.CardStatName,Bacteria,细菌
+LQ_Fungicide_SpoilageTime.OnFull.ActionDescription,Fungicide Spoiled!,除菌剂变质了！
+LQ_GreenDyeQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_Insecticide_CardName,Insecticide,杀虫剂
+LQ_Insecticide_FuelCapacity.CardStatName,Liquid Temperature,液体温度
+LQ_Insecticide_SpoilageTime.CardStatName,Bacteria,细菌
+LQ_Insecticide_SpoilageTime.OnFull.ActionDescription,Insecticide Spoiled!,杀虫剂变质了！
+LQ_PoridgeDone_CardName,Porridge,粥
+LQ_PoridgeDone_DismantleActions[0].ActionName,Eat,吃掉
+LQ_PoridgeDone_FuelCapacity.CardStatName,Temperature,温度
+LQ_PoridgeDone_SpecialDurability2.CardStatName,Quality,品质
+LQ_PoridgeDone_SpoilageTime.CardStatName,Bacteria,细菌
+LQ_PoridgeDone_SpoilageTime.OnFull.ActionDescription,Porridge Spoiled!,粥变质了！
+LQ_PoridgeFresh_CardName,Porridge,粥
+LQ_PoridgeFresh_DismantleActions[0].ActionName,Eat,吃掉
+LQ_PoridgeFresh_DismantleActions[1].ActionName,Stir,搅拌
+LQ_PoridgeFresh_FuelCapacity.CardStatName,Liquid Temperature,液体温度
+LQ_PoridgeFresh_SpecialDurability1.CardStatName,Cook,烹饪
+LQ_PoridgeFresh_SpecialDurability2.CardStatName,Quality,品质
+LQ_PoridgeFresh_SpoilageTime.CardStatName,Bacteria,细菌
+LQ_PoridgeFresh_SpoilageTime.OnFull.ActionDescription,Porridge Spoiled!,粥变质了！
+LQ_RawGreenDyeQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_RedDyeQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_TanningLiquorQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_UrineAgedQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_UrineFreshQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_UrineStaleQWE_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LQ_Water_FuelCapacity.OnFull.ActionName,Turn to broth,转化成汤
+LargeTreeFelled_CardDescription,Just need to clear it off branches now.,现在只需要清理掉它的树枝。
+LargeTreeFelled_CardInteractions[0].ActionName,Clean Log of braches,修整原木
+LargeTreeFelled_CardInteractions[1].ActionName,Clean Log of braches,修整原木
+LargeTreeFelled_CardName,Felled Large Tree,倒下的大树
+LargeTreeFelled_UsageDurability.CardStatName,Cut,砍倒进程
+MushroomBedQWE_CardInteractions[0].ActionName,Add Urine,加入尿液
+MushroomBedQWE_CardInteractions[1].ActionName,Add Urine,加入尿液
+MushroomBedQWE_CardInteractions[2].ActionName,Add Urine,加入尿液
+MushroomBed_CardInteractions[0].ActionName,Water,浇水
+MushroomBed_CardInteractions[1].ActionName,Apply Insecticide,使用杀虫剂
+MushroomBed_CardInteractions[2].ActionName,Apply Fungicide,使用除菌剂
+MushroomBed_CardInteractions[3].ActionName,Acidify,酸化
+MushroomBed_CardInteractions[4].ActionName,Neutralize,中和
+MushroomBed_CardInteractions[4].ActionName*,Acidify,酸化
+MushroomBed_CardInteractions[5].ActionName,Add Fertilizer,施加肥料
+MushroomBed_CardName,Mushroom Bed,菌床
+MushroomBed_CookingRecipes[0].CannotCookText,Needs Care,需要照料
+MushroomBed_CookingRecipes[1].CannotCookText,Needs Care,需要照料
+MushroomBed_DismantleActions[0].ActionName,Inspect,检查
+MushroomBed_DismantleActions[1].ActionName,Inspect,检查
+MushroomBed_FuelCapacity.CardStatName,Hydration,湿度
+MushroomBed_Progress.CardStatName,Care,照料
+MushroomBed_SpecialDurability1.CardStatName,Pesticide - Mites,农药-螨虫
+MushroomBed_SpecialDurability2.CardStatName,Pesticide - Fungi,农药-真菌
+MushroomBed_SpoilageTime.CardStatName,Nutrients,养分
+MushroomBed_UsageDurability.CardStatName,Acidity,土壤酸度
+OLD_SkinCured_OnStatsChangeActions[0].ActionName,Backwards Comptability - if Skin Type is 0 put it to 200,回落兼容 - 金属类型是0的话改为200
+OLD_SkinCured_OnStatsChangeActions[1].ActionName,Backwards Compatibility - Transform into Leather (Scraps 25 Fur),向后兼容 - 变成皮革（碎25毛皮）
+OLD_SkinCured_OnStatsChangeActions[2].ActionName,Backwards Compatibility - Transform into Leather (Small-25 Fur),向后兼容 - 变成皮革（小型25毛皮）
+OLD_SkinCured_OnStatsChangeActions[3].ActionName,Backwards Compatibility - Transform into Leather (Badger-35 Fur),向后兼容 - 变成皮革（獾35毛皮）
+OLD_SkinCured_OnStatsChangeActions[4].ActionName,Backwards Compatibility - Transform into Leather (Medium-25 Fur),向后兼容 - 变成皮革（中型25毛皮）
+OLD_SkinCured_OnStatsChangeActions[5].ActionName,Backwards Compatibility - Transform into Leather (Large-25 Fur),向后兼容 - 变成皮革（大型25毛皮）
+OLD_SkinCured_OnStatsChangeActions[6].ActionName,Backwards Compatibility - Transform into Leather (Boar-25 Fur),向后兼容 - 变成皮革（野猪25毛皮）
+OLD_SkinCured_OnStatsChangeActions[7].ActionName,Backwards Compatibility - Transform into Leather (Doe-35 Fur),向后兼容 - 变成皮革（母鹿35毛皮）
+OLD_SkinCured_OnStatsChangeActions[8].ActionName,Backwards Compatibility - Transform into Leather (Stag-35 Fur),向后兼容 - 变成皮革（公鹿35毛皮）
+OLD_SkinCured_OnStatsChangeActions[9].ActionName,Backwards Compatibility - Transform into Leather (Very Large-25 Fur),向后兼容 - 变成皮革（特大型25毛皮）
+OLD_SkinLeatherPlaced_OnStatsChangeActions[0].ActionName,Backwards Comptability - if Skin Type is 0 put it to 420,向后兼容 - 如果类型为0则变为420
+OLD_SkinLeatherPlaced_OnStatsChangeActions[1].ActionName,Backwards Comptability - if Treatment is greater than 0 move it to Durability 4,向后兼容 - 如果护理大于0则转到属性4
+PartridgeFeederEmpty_CardDescription,A device to feed partridges with minimal work.,最省事的灰山鹑喂养装置。
+PartridgeFeederEmpty_CardInteractions[0].ActionName,Feed,添入
+PartridgeFeederEmpty_CardInteractions[1].ActionName,Feed,添入
+PartridgeFeederEmpty_CardInteractions[2].ActionName,Feed,添入
+PartridgeFeederEmpty_CardInteractions[3].ActionName,Feed,添入
+PartridgeFeederEmpty_CardName,Partridge Feeder,灰山鹑喂食器
+PartridgeFeederEmpty_CookingConditions.CookingPausedNotification,Organic waste needed!,需要有机残渣！
+PartridgeFeederEmpty_DismantleActions[0].ActionName,Dismantle,拆解
+PartridgeFeederEmpty_FuelCapacity.CardStatName,Food,食物
+PartridgeFeeder_CardDescription,A device to feed partridges with minimal work.,最省事的灰山鹑喂养装置。
+PartridgeFeeder_CardInteractions[0].ActionName,Feed,添入
+PartridgeFeeder_CardInteractions[1].ActionName,Feed,添入
+PartridgeFeeder_CardInteractions[2].ActionName,Feed,添入
+PartridgeFeeder_CardInteractions[3].ActionName,Feed,添入
+PartridgeFeeder_CardName,Partridge Feeder,灰山鹑喂食器
+PartridgeFeeder_CookingConditions.CookingPausedNotification,Organic waste needed!,需要有机残渣！
+PartridgeFeeder_DismantleActions[0].ActionName,Dismantle,拆解
+PartridgeFeeder_FuelCapacity.CardStatName,Food,食物
+PartridgeFeeder_FuelCapacity.OnZero.ActionDescription,Feeder ran out of food!,喂食器没有食物了！
+Puddle_CardDescription,A natural water reserve.,一个天然的贮水地。
+Puddle_CardInteractions[0].ActionName,Dig Up Mud,挖泥巴
+Puddle_CardInteractions[1].ActionName,Dig Up Dirt,挖干土
+Puddle_CardInteractions[2].ActionName,Mosquito Protection,防蚊
+Puddle_CardName,Dry Puddle,干涸的小水塘
+Puddle_DismantleActions[0].ActionName,Dig up Mud,挖泥巴
+Puddle_DismantleActions[1].ActionName,Dig up Dirt,挖干土
+Puddle_FuelCapacity.CardStatName,Mosquito Protection,防蚊
+Puddle_Progress.OnZero.ActionName,Vanish,消失
+River_GrovePine_NorthernLakeBankQWE_DismantleActions[3].ActionName,West,西方
+River_GrovePine_NorthernLakeBankQWE_DismantleActions[3].FadeMessage,Travelling West...,向西移动……
+River_GrovePine_NorthernLakeBankQWE_DismantleActions[4].ActionName,East,东方
+River_GrovePine_NorthernLakeBankQWE_DismantleActions[4].FadeMessage,Travelling East...,向东移动……
+Shape_MetalArrowHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalArrowHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalArrowHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalArrowHead_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalArrowHead_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalArrowHead_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalArrowHead_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalArrowHead_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalAxeHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalAxeHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalAxeHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalAxeHead_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalAxeHead_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalAxeHead_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalAxeHead_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalAxeHead_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalButcheringKnifeBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalChiselBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalChiselBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalChiselBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalChiselBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalChiselBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalChiselBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalChiselBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalChiselBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalDrawknifeBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalFireStriker_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材料是铁（金属类型 200），将打击次数设为 4
+Shape_MetalFireStriker_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材料是铁（金属类型 200）且品质 30% 或更高，将打击次数设为 +1
+Shape_MetalFireStriker_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材料是铁（金属类型 200）且品质 50% 或更高，将打击次数设为 +1
+Shape_MetalHammerHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalHammerHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalHammerHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalHandsawBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材料是铁（金属类型 200），将打击次数设为 4
+Shape_MetalHandsawBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材料是铁（金属类型 200）且品质 30% 或更高，将打击次数设为 +1
+Shape_MetalHandsawBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材料是铁（金属类型 200）且品质 50% 或更高，将打击次数设为 +1
+Shape_MetalHandsawBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalHandsawBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalHandsawBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalHandsawBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalHandsawBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalHoeHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalHoeHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalHoeHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalHoeHead_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalHoeHead_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalHoeHead_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalHoeHead_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalHoeHead_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalHuntingSpearHead_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalKnifeBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),若材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalKnifeBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,若材质为铁（金属类型 200）且品质 30% 或以上，将打击次数 +1
+Shape_MetalKnifeBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,若材质为铁（金属类型 200）且品质 50% 或以上，将打击次数 +1
+Shape_MetalKnifeBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),若材质为铜（金属类型 100），将打击次数设为 2 并最多提升品质 10
+Shape_MetalKnifeBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),若材质为鬼铜（金属类型 110），将打击次数设为 3 并最多提升品质 6
+Shape_MetalKnifeBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),若材质为锡（金属类型 120），将打击次数设为 1 并最多提升品质 14
+Shape_MetalKnifeBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),若材质为青铜（金属类型 130），将打击次数设为 3 并最多提升品质 6
+Shape_MetalKnifeBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),若材质为白铜（金属类型 140），将打击次数设为 2 并最多提升品质 10
+Shape_MetalPickaxeHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalPickaxeHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalPickaxeHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalRynd_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 )
+Shape_MetalRynd_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher
+Shape_MetalRynd_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher
+Shape_MetalScytheBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalScytheBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalScytheBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalScytheBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),如果材质为铜（金属类型 100），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalScytheBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),如果材质为鬼铜（金属类型 110），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalScytheBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),如果材质为锡（金属类型 120），将打击次数设为 1 并将品质最多提升 14
+Shape_MetalScytheBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),如果材质为青铜（金属类型 130），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalScytheBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),如果材质为白铜（金属类型 140），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalShovelHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalShovelHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalShovelHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalShovelHead_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),如果材质为铜（金属类型 100），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalShovelHead_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),如果材质为鬼铜（金属类型 110），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalShovelHead_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),如果材质为锡（金属类型 120），将打击次数设为 1 并将品质最多提升 14
+Shape_MetalShovelHead_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),如果材质为青铜（金属类型 130），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalShovelHead_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),如果材质为白铜（金属类型 140），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSickleBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalSickleBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalSickleBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalSickleBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),如果材质为铜（金属类型 100），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSickleBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),如果材质为鬼铜（金属类型 110），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSickleBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),如果材质为锡（金属类型 120），将打击次数设为 1 并将品质最多提升 14
+Shape_MetalSickleBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),如果材质为青铜（金属类型 130），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSickleBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),如果材质为白铜（金属类型 140），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),如果材质为铜（金属类型 100），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),如果材质为鬼铜（金属类型 110），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),如果材质为锡（金属类型 120），将打击次数设为 1 并将品质最多提升 14
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),如果材质为青铜（金属类型 130），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSkinningKnifeBlade_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),如果材质为白铜（金属类型 140），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSpearHead_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalSpearHead_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalSpearHead_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalSpearHead_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),如果材质为铜（金属类型 100），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSpearHead_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),如果材质为鬼铜（金属类型 110），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSpearHead_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),如果材质为锡（金属类型 120），将打击次数设为 1 并将品质最多提升 14
+Shape_MetalSpearHead_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),如果材质为青铜（金属类型 130），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSpearHead_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),如果材质为白铜（金属类型 140），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSpoonBit_OnStatsChangeActions[0].ActionName,Set Strikes to 4 if Material is Iron ( metal type 200 ),如果材质为铁（金属类型 200），将打击次数设为 4
+Shape_MetalSpoonBit_OnStatsChangeActions[1].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 30% quality or higher,如果材质为铁（金属类型 200）且品质 30% 或以上，打击次数 +1
+Shape_MetalSpoonBit_OnStatsChangeActions[2].ActionName,Set Strikes to +1 if Material is Iron ( metal type 200 ) of 50% quality or higher,如果材质为铁（金属类型 200）且品质 50% 或以上，打击次数 +1
+Shape_MetalSpoonBit_OnStatsChangeActions[3].ActionName,Set Strikes to 2 and increase quality by up to 10  if Material is Copper ( metal type 100 ),如果材质为铜（金属类型 100），将打击次数设为 2 并将品质最多提升 10
+Shape_MetalSpoonBit_OnStatsChangeActions[4].ActionName,Set Strikes to 3 and increase quality by up to 6  if Material is Ghost Bronze ( metal type 110 ),如果材质为鬼铜（金属类型 110），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSpoonBit_OnStatsChangeActions[5].ActionName,Set Strikes to 1 and increase quality by up to 14 if Material is Tin ( metal type 120 ),如果材质为锡（金属类型 120），将打击次数设为 1 并将品质最多提升 14
+Shape_MetalSpoonBit_OnStatsChangeActions[6].ActionName,Set Strikes to 3 and increase quality by up to 6 if Material is Tin Bronze ( metal type 130 ),如果材质为青铜（金属类型 130），将打击次数设为 3 并将品质最多提升 6
+Shape_MetalSpoonBit_OnStatsChangeActions[7].ActionName,Set Strikes to 2 and increase quality by up to 10 if Material is White Bronze ( metal type 140 ),如果材质为白铜（金属类型 140），将打击次数设为 2 并将品质最多提升 10
+SkinLeatherPlaced_AlternateNames[0].Name*,Wolf Leather,狼皮革
+SkinLeatherPlaced_AlternateNames[1].Name*,Boar Leather,野猪皮革
+SkinLeatherPlaced_AlternateNames[2].Name*,Doe Leather,母鹿皮革
+SkinLeatherPlaced_AlternateNames[6].Name*,Moontouched Leather,月触皮革
+SkinLeatherPlaced_CardName*,Leather,皮革
+SkinLeatherPlaced_DismantleActions[0].ActionName,Pick Up,拿起
+SkinLeatherPlaced_FuelCapacity.CardStatName,Freshness,新鲜度
+SkinLeatherPlaced_FuelCapacity.OnZero.ActionDescription,Leather no longer Fresh,皮革不再新鲜
+SkinLeatherPlaced_SpecialDurability2.CardStatName,Quality,品质
+SkinLeatherPlaced_SpecialDurability3.CardStatName,Softness,柔软度
+SkinLeatherPlaced_SpecialDurability4.CardStatName*,Skin Type,皮类型
+SkinLeatherPlaced_SpoilageTime.CardStatName,Tannins,鞣质
+StoolPlaced_CardDescription,Increases comfort.,增加舒适度。
+StoolPlaced_CardName,Rustic Stool,简易凳子
+StoolPlaced_DismantleActions[0].ActionName,Rest,休息
+StoolPlaced_DismantleActions[0].FadeMessage,Waiting...,等待中……
+StoolPlaced_DismantleActions[1].ActionName,Meditate,冥想
+StoolPlaced_DismantleActions[1].FadeMessage,Resting...,休息中……
+StoolPlaced_DismantleActions[2].ActionName,Meditate,冥想
+StoolPlaced_DismantleActions[2].FadeMessage,Resting...,休息中……
+StoolPlaced_DismantleActions[3].ActionName,Pick Up,拿起
+Stool_CardDescription,Increases comfort.,增加舒适度。
+Stool_CardName,Rustic Stool,简易凳子
+Stool_DismantleActions[0].ActionName,Place,放置
+Treenail_CardDescription,Used for complex furniture or construction.,用于制作复杂家具或建筑。
+Treenail_CardName,Treenail,木钉
+tag_HasFlowersForBees_InGameName,Temper

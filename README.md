@@ -12,7 +12,8 @@
 
 - **玩家文档**：解压 zip 后双击 `WikiMod.html`，或在游戏内"WikiMod 介绍"中查看
 - **简化功能总览**（供 Mod 发布站、Wiki、论坛复制粘贴）：[doc/Introduction.md](doc/Introduction.md)
-- **脚本系统指南**：[doc/scriptguide/zh/scriptguide.md](doc/scriptguide/zh/scriptguide.md)（英文版同目录 `en/scriptguide.md`）
+- **JS 脚本指南**：[中文入门](doc/scriptguide/zh/getting-started.md) · [中文 API](doc/scriptguide/zh/api.md) · [English guide](doc/scriptguide/en/getting-started.md) · [English API](doc/scriptguide/en/api.md)
+- **旧 `.wks` 脚本指南**：[中文](doc/scriptguide/zh/scriptguide.md) · [English](doc/scriptguide/en/scriptguide.md)
 
 ## 开发
 
